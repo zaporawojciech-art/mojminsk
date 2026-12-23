@@ -3,7 +3,6 @@ import {
   ArrowRight,
   ArrowRightLeft,
   Bus,
-  Car,
   ChevronDown,
   ChevronUp,
   Droplets,
@@ -18,7 +17,6 @@ import {
   Sun,
   Tag,
   TriangleAlert,
-  Users,
   Wrench,
   X,
 } from 'lucide-react';
@@ -33,19 +31,14 @@ import {
   avatarUrl,
   busLines,
   getAdAuthorSeed,
-  getRideDriverSeed,
   getCurrentTimetableDay,
   getNextScheduledBus,
   getOfficialStopTimetable,
   liveAlert,
-  formatResidentLabel,
-  rides as initialRides,
   type Ad,
   type LineId,
-  type Ride,
   type User,
 } from '../data/mockData';
-import { formatRideDate } from '../utils/rideDateUtils';
 import { Card, Img, SectionHeader, StandardTopBar, cn, zl } from '../components/ui';
 import { BuyCoffeeButton } from '../components/BuyCoffeeButton';
 import { AppLink } from '../components/AppLink';
@@ -1110,7 +1103,6 @@ interface HomeScreenProps {
   onZditmMap?: (line?: LineId) => void;
   city?: string;
   adsList?: Ad[];
-  ridesList?: Ride[];
   serviceProviders?: ServiceProvider[];
   onAdClick?: (ad: Ad) => void;
   onAddAd?: () => void;
@@ -1126,7 +1118,6 @@ export function HomeScreen({
   onZditmMap,
   city = 'Mińsk Mazowiecki',
   adsList = initialAds,
-  ridesList = initialRides,
   serviceProviders = INITIAL_SERVICE_PROVIDERS,
   onAdClick,
   onAddAd,
@@ -1145,14 +1136,12 @@ export function HomeScreen({
     },
     { label: 'Ogłoszenia', href: TAB_PATHS.ads, icon: Megaphone, cls: 'bg-white text-ink', onClick: () => onTab('ads') },
     { label: 'Fachowcy', href: TAB_PATHS.services, icon: Wrench, cls: 'bg-emerald-100 text-ink', onClick: () => onTab('services') },
-    { label: 'Przejazd', href: TAB_PATHS.rides, icon: Car, cls: 'bg-coral-100 text-ink', onClick: () => onTab('rides') },
   ];
 
   const latestAds = adsList.filter((a) => (a.status ?? 'active') === 'active').slice(0, 6);
   const featuredProviders = serviceProviders
     .filter((p) => p.status === 'verified')
     .slice(0, 4);
-  const upcomingRides = ridesList.slice(0, 3);
 
   return (
     <>
@@ -1178,7 +1167,7 @@ export function HomeScreen({
 
         <WeatherCard city={city} weather={weather} onRefresh={refresh} refreshing={refreshing} />
 
-        <div className="grid grid-cols-4 gap-2.5 px-5">
+        <div className="grid grid-cols-3 gap-2.5 px-5">
           {quick.map(({ label, href, icon: Icon, cls, onClick }) => (
             <AppLink
               key={label}
@@ -1527,82 +1516,6 @@ export function HomeScreen({
             </div>
           </section>
         )}
-
-        {/* ROW 4: Wspólne przejazdy (Carpooling) */}
-        <section className="flex flex-col justify-between rounded-2xl bg-white p-5 shadow-card border border-mist-200">
-            <div>
-              <div className="mb-3.5 flex items-center justify-between border-b border-mist pb-3">
-                <div>
-                  <h2 className="font-display text-[18px] font-extrabold tracking-tight text-ink">
-                    Wspólne przejazdy (Carpooling)
-                  </h2>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => onTab('rides')}
-                  className="flex items-center gap-1 text-[12px] font-bold text-sky-700 hover:underline"
-                >
-                  <span>Wszystkie przejazdy</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </button>
-              </div>
-
-              {upcomingRides.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-mist-300 bg-mist/20 p-6 text-center">
-                  <div className="mx-auto grid h-10 w-10 place-items-center rounded-xl bg-white text-ink-400 shadow-2xs">
-                    <Car className="h-5 w-5 text-sky-600" />
-                  </div>
-                  <p className="mt-2.5 text-[13px] font-bold text-ink">Brak zaplanowanych przejazdów</p>
-                  <p className="mt-1 text-[11.5px] text-ink-500 max-w-sm mx-auto">
-                    Dojeżdżasz do Warszawy, szkoły lub pracy? Zaoferuj wolne miejsca sąsiadom!
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => onTab('rides')}
-                    className="mt-3.5 inline-flex items-center gap-1.5 rounded-lg bg-ink px-3.5 py-1.5 text-[12px] font-bold text-white hover:bg-ink-700 transition-colors cursor-pointer"
-                  >
-                    <Plus className="h-3.5 w-3.5" />
-                    <span>Dodaj przejazd</span>
-                  </button>
-                </div>
-              ) : (
-                <div className="space-y-2.5">
-                  {upcomingRides.map((r) => (
-                    <div
-                      key={r.id}
-                      onClick={() => onTab('rides')}
-                      className="flex items-center justify-between gap-3 rounded-xl bg-mist/45 p-3 border border-mist-200 hover:bg-mist/80 cursor-pointer transition-colors"
-                    >
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <img
-                          src={avatarUrl(getRideDriverSeed(r, user))}
-                          alt={r.driver}
-                          className="h-8 w-8 shrink-0 rounded-full bg-sand-100 object-cover"
-                        />
-                        <div className="min-w-0">
-                          <p className="truncate text-[13px] font-bold text-ink">
-                            {r.from} ➔ {r.to}
-                          </p>
-                          <p className="truncate text-[11px] font-medium text-ink-500">
-                            {r.driver} · {formatResidentLabel(r.driverAs)} · <span className="font-bold text-ink-700">{formatRideDate(r.date)}</span>, wyjazd <b className="text-ink">{r.depart}</b>
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="text-right shrink-0">
-                        <p className="font-display text-[14.5px] font-extrabold text-ink leading-none">
-                          {r.price} zł
-                        </p>
-                        <p className="mt-0.5 text-[10.5px] font-semibold text-ink-400 flex items-center justify-end gap-0.5">
-                          <Users className="h-3 w-3" /> {r.seats} msc.
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </section>
       </div>
 
     </>

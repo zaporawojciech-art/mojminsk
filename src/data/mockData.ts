@@ -40,22 +40,6 @@ export const getPostAuthorSeed = (
   return post.authorAvatarSeed || `${post.author}-${post.authorAs || 'minsk'}`;
 };
 
-export const getRideDriverSeed = (
-  ride: { driver: string; driverAs?: string; driverId?: string; driverAvatarSeed?: string },
-  currentUser?: User | null,
-): string => {
-  const isDriver = Boolean(
-    currentUser && (
-      (ride.driverId && currentUser.profileId && ride.driverId === currentUser.profileId) ||
-      (currentUser.name && ride.driver.toLowerCase().trim() === currentUser.name.toLowerCase().trim())
-    )
-  );
-  if (isDriver && currentUser?.seed) {
-    return currentUser.seed;
-  }
-  return ride.driverAvatarSeed || `${ride.driver}-${ride.driverAs || 'minsk'}`;
-};
-
 /* ---------------- Użytkownik i ulice ---------------- */
 export interface Street {
   name: string;
@@ -77,7 +61,6 @@ export function formatNeighborCount(count: number): string {
 export interface UserPrivacy {
   showStats: boolean;
   showPastAds: boolean;
-  showRides: boolean;
 }
 
 export interface User {
@@ -517,7 +500,6 @@ export const demoUser: User = {
   privacy: {
     showStats: true,
     showPastAds: true,
-    showRides: true,
   },
 };
 
@@ -1082,26 +1064,6 @@ export function formatRelativeChatTime(isoString?: string | null): string {
 export const ads: Ad[] = [];
 
 export const initialAdConversations: AdConversation[] = [];
-
-/* ---------------- Przejazdy ---------------- */
-export interface Ride {
-  id: string;
-  driver: string;
-  driverAs: string;
-  rating: number;
-  rides: number;
-  from: string;
-  to: string;
-  dest: string;
-  depart: string;
-  arrive: string;
-  seats: number;
-  price: number;
-  car: string;
-  date?: string;
-}
-
-export const rides: Ride[] = [];
 
 /* ---------------- Strefa Rozmów ---------------- */
 export interface Post {

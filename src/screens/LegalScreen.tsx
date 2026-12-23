@@ -76,7 +76,7 @@ export function LegalScreen({ activeDoc, onBack, onSelectDoc }: LegalScreenProps
         }
         description={
           activeDoc === 'terms'
-            ? 'Regulamin korzystania z platformy sąsiedzkiej mójMińsk dla mieszkańców Mińska Mazowieckiego i Gminy Mińsk Mazowiecki: ogłoszenia, przejazdy, tożsamość sąsiedzka.'
+            ? 'Regulamin korzystania z platformy sąsiedzkiej mójMińsk dla mieszkańców Mińska Mazowieckiego i Gminy Mińsk Mazowiecki: ogłoszenia, ZDiTM, tożsamość sąsiedzka.'
             : 'Zasady ochrony prywatności, szyfrowania adresów AES-256 oraz przetwarzania danych osobowych w aplikacji mójMińsk.app w Mińsku Mazowieckim.'
         }
         canonicalPath={activeDoc === 'terms' ? '/regulamin' : '/polityka-prywatnosci'}
@@ -215,7 +215,7 @@ function TermsContent() {
           <li>Rejestracja i tożsamość sąsiedzka</li>
           <li>Tablica Ogłoszeń Sąsiedzkich (C2C)</li>
           <li>Strefa Rozmów i kultura sąsiedzka</li>
-          <li>Wspólne przejazdy (Carpooling) & ZDiTM</li>
+          <li>Komunikacja miejska ZDiTM</li>
           <li>Oferty pracy i usługi dla firm (B2B)</li>
           <li>Odpowiedzialność i zgłaszanie naruszeń</li>
           <li>Reklamacje i postanowienia końcowe</li>
@@ -354,19 +354,10 @@ function TermsContent() {
 
       <section className="space-y-3">
         <h2 className="text-lg md:text-xl font-display font-extrabold text-ink-950 border-b border-mist-200 pb-2">
-          § 6. Wspólne przejazdy (Carpooling) & ZDiTM
+          § 6. Komunikacja miejska ZDiTM
         </h2>
         <p>
-          1. Moduł Wspólnych Przejazdów służy niezarobkowemu łączeniu kierowców i pasażerów podróżujących
-          na trasach pomiędzy Mińskiem Mazowieckim a Warszawą oraz w granicach powiatu mińskiego.
-        </p>
-        <p>
-          2. Ewentualny zwrot kosztów paliwa odbywa się bezpośrednio pomiędzy pasażerem a kierowcą poza
-          aplikacją. Usługodawca nie pośredniczy w płatnościach za przejazdy i nie pobiera z tego tytułu
-          żadnych opłat.
-        </p>
-        <p>
-          3. Moduł ZDiTM prezentuje publicznie dostępne dane rozkładowe miejskich linii autobusowych
+          1. Moduł ZDiTM prezentuje publicznie dostępne dane rozkładowe miejskich linii autobusowych
           Mińska Mazowieckiego (M2, M3, M4) mające charakter wyłącznie informacyjny.
         </p>
       </section>

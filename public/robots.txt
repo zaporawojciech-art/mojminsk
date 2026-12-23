@@ -3,7 +3,6 @@ Allow: /
 Allow: /ogloszenia
 Allow: /ogloszenia/kategoria/
 Allow: /ogloszenia/ulica/
-Allow: /przejazdy
 Allow: /zditm
 
 # Blokada ścieżek prywatnych, sesyjnych i formularzy edycji

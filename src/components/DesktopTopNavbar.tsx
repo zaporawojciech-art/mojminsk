@@ -1,6 +1,5 @@
 import {
   Bus,
-  Car,
   House,
   LogOut,
   Megaphone,
@@ -46,7 +45,6 @@ export function DesktopTopNavbar({
     { id: 'home', label: 'Start', href: TAB_PATHS.home, icon: House },
     { id: 'ads', label: 'Ogłoszenia', href: TAB_PATHS.ads, icon: Megaphone },
     { id: 'services', label: 'Zaufane usługi', shortLabel: 'Usługi', href: TAB_PATHS.services, icon: Wrench },
-    { id: 'rides', label: 'Wspólne przejazdy', shortLabel: 'Przejazdy', href: TAB_PATHS.rides, icon: Car },
   ];
 
   const handleNavClick = (tabId: TabId) => {

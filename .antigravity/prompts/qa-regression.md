@@ -30,7 +30,7 @@ Twoim zadaniem jest przeprowadzenie kompleksowej weryfikacji regresyjnej oraz au
 Weryfikacja musi objąć profile **Desktop (1440x900)** oraz **Mobile PWA (390x844 Touch)**:
 
 1. **Responsywność i brak poziomego scrolla:**
-   - Sprawdź ekrany `/`, `/ogloszenia`, `/przejazdy`, `/rozmowy`, `/dolacz`, `/logowanie`.
+   - Sprawdź ekrany `/`, `/ogloszenia`, `/uslugi`, `/rozmowy`, `/dolacz`, `/logowanie`.
    - Zgłoś błąd krytyczny, jeśli `scrollWidth > window.innerWidth`.
    - Sprawdź, czy pływające elementy (dolna nawigacja w PWA, pigułka koszyka) nie nachodzą na treść ani nie blokują interakcji.
 

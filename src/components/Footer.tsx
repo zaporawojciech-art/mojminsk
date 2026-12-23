@@ -69,13 +69,6 @@ export function Footer({
             >
               Zaufane usługi
             </a>
-            <a
-              href={TAB_PATHS.rides}
-              onClick={(e) => handleNavClick('rides', e)}
-              className="hover:text-coral-600 transition-colors"
-            >
-              Przejazdy
-            </a>
             <button
               type="button"
               onClick={() => onOpenZditm?.('M2')}

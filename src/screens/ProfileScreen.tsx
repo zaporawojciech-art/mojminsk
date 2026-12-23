@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import {
   Bell,
-  Car,
   Check,
   ChevronRight,
   Coffee,
@@ -40,8 +39,6 @@ interface ProfileScreenProps {
   conversations?: AdConversation[];
   unreadConversationsCount?: number;
   onPreviewPublic?: () => void;
-  onAddRide?: () => void;
-  myRidesCount?: number;
   onLogout?: () => void;
   userAds?: Ad[];
   isClosing?: boolean;
@@ -60,8 +57,6 @@ export function ProfileScreen({
   conversations = [],
   unreadConversationsCount = 0,
   onPreviewPublic: _onPreviewPublic,
-  onAddRide,
-  myRidesCount = 0,
   onLogout,
   userAds = [],
   isClosing = false,
@@ -345,21 +340,6 @@ export function ProfileScreen({
                   <ChevronRight className="h-4 w-4 text-ink-300" />
                 </button>
               </li>
-              <li>
-                <button
-                  onClick={onAddRide}
-                  className="flex w-full items-center gap-3 px-4 py-3.5 text-left"
-                >
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-sky-100 text-ink">
-                    <Car className="h-[18px] w-[18px]" />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[14.5px] font-semibold text-ink">Dodaj przejazd sąsiedzki</p>
-                    <p className="text-[11.5px] text-ink-400">Zaproponuj wspólny dojazd</p>
-                  </div>
-                  <ChevronRight className="h-4 w-4 text-ink-300" />
-                </button>
-              </li>
             </ul>
           </div>
 
@@ -424,7 +404,7 @@ export function ProfileScreen({
                 </div>
 
                 {/* Quick Counters */}
-                <div className="mt-5 grid grid-cols-3 gap-2 border-t border-mist pt-4 text-center">
+                <div className="mt-5 grid grid-cols-2 gap-2 border-t border-mist pt-4 text-center">
                   <div className="rounded-xl bg-mist/60 p-2">
                     <p className="font-display text-[17px] font-extrabold text-ink leading-none">
                       {myAdsCount}
@@ -436,12 +416,6 @@ export function ProfileScreen({
                       {conversations.length}
                     </p>
                     <p className="mt-1 text-[10px] font-semibold text-ink-500">Rozmowy</p>
-                  </div>
-                  <div className="rounded-xl bg-mist/60 p-2">
-                    <p className="font-display text-[17px] font-extrabold text-ink leading-none">
-                      {myRidesCount}
-                    </p>
-                    <p className="mt-1 text-[10px] font-semibold text-ink-500">Przejazdy</p>
                   </div>
                 </div>
 
@@ -534,20 +508,6 @@ export function ProfileScreen({
                     <div>
                       <p className="text-[13px] font-bold text-ink">Moje ogłoszenia</p>
                       <p className="text-[11px] text-ink-500 mt-0.5">{adsMetaLabel}</p>
-                    </div>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={onAddRide}
-                    className="flex items-start gap-3 rounded-xl bg-mist/60 border border-mist-200 p-3.5 text-left hover:bg-mist transition-colors"
-                  >
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-sky text-ink">
-                      <Car className="h-4 w-4" />
-                    </span>
-                    <div>
-                      <p className="text-[13px] font-bold text-ink">Dodaj przejazd</p>
-                      <p className="text-[11px] text-ink-500 mt-0.5">Carpooling do Warszawy</p>
                     </div>
                   </button>
                 </div>

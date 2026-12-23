@@ -93,34 +93,12 @@ export function AdsSkeleton() {
   );
 }
 
-export function RidesSkeleton() {
-  return (
-    <div className="space-y-5 pb-36" role="status" aria-label="Ładowanie Strefy Przejazdu">
-      <HeaderSkeleton />
-
-      {/* Route Picker Card Skeleton */}
-      <div className="px-5 space-y-3">
-        <Bone className="h-11 w-full rounded-full" />
-        <Bone className="h-48 w-full rounded-4xl" />
-      </div>
-
-      {/* Ride Listings Skeleton */}
-      <div className="px-5 space-y-3">
-        <Bone className="h-20 w-full rounded-3xl" />
-        <Bone className="h-20 w-full rounded-3xl" />
-      </div>
-    </div>
-  );
-}
-
 export function TabSkeleton({ tab }: { tab: TabId }) {
   switch (tab) {
     case 'home':
       return <HomeSkeleton />;
     case 'ads':
       return <AdsSkeleton />;
-    case 'rides':
-      return <RidesSkeleton />;
     case 'services':
       return <AdsSkeleton />;
   }

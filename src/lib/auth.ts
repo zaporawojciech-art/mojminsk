@@ -98,7 +98,6 @@ export async function fetchMyProfile(): Promise<User | null> {
     privacy: row.privacy ?? {
       showStats: true,
       showPastAds: true,
-      showRides: true,
     },
     isAdmin: Boolean(row.is_admin),
   };

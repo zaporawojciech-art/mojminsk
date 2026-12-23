@@ -3,7 +3,6 @@ import {
   type Ad,
   type Post,
   type PostComment,
-  type Ride,
   type Street,
 } from '../data/mockData';
 import type {
@@ -236,80 +235,6 @@ export async function dismissAdReportInSupabase(reportId: string): Promise<boole
 export async function incrementAdViewsInSupabase(adId: string): Promise<number | null> {
   const res = await supabaseRpc<number>('zwieksz_wyswietlenia_ogloszenia', { p_ad_id: adId });
   return res.data;
-}
-
-/* ---------------- 4. Strefa Przejazdu (Carpooling) ---------------- */
-
-interface DbRide {
-  id: string;
-  driver: string;
-  driver_as: string;
-  rating: number;
-  rides_count: number;
-  from_spot: string;
-  to_spot: string;
-  dest: string;
-  depart: string;
-  arrive: string;
-  seats: number;
-  price: number;
-  car: string;
-  ride_date?: string | null;
-}
-
-export async function fetchRidesFromSupabase(): Promise<Ride[] | null> {
-  const rows = await restFetch<DbRide[]>('rides?select=*&order=created_at.desc');
-  if (!rows) return null;
-  return rows.map((r) => ({
-    id: r.id,
-    driver: r.driver,
-    driverAs: r.driver_as,
-    rating: Number(r.rating),
-    rides: r.rides_count,
-    from: r.from_spot,
-    to: r.to_spot,
-    dest: r.dest,
-    depart: r.depart,
-    arrive: r.arrive,
-    seats: r.seats,
-    price: Number(r.price),
-    car: r.car,
-    date: r.ride_date || 'Jutro',
-  }));
-}
-
-export async function createRideInSupabase(ride: Ride): Promise<void> {
-  await restFetch(
-    'rides',
-    {
-      method: 'POST',
-      body: JSON.stringify({
-        id: ride.id,
-        driver: ride.driver,
-        driver_as: ride.driverAs,
-        rating: ride.rating,
-        rides_count: ride.rides,
-        from_spot: ride.from,
-        to_spot: ride.to,
-        dest: ride.dest,
-        depart: ride.depart,
-        arrive: ride.arrive,
-        seats: ride.seats,
-        price: ride.price,
-        car: ride.car,
-        ride_date: ride.date || 'Jutro',
-      }),
-    },
-    'return=minimal',
-  );
-}
-
-export async function deleteRideInSupabase(rideId: string): Promise<void> {
-  await restFetch(
-    `rides?id=eq.${encodeURIComponent(rideId)}`,
-    { method: 'DELETE' },
-    'return=minimal',
-  );
 }
 
 /* ---------------- 5. Strefa Rozmów (Miński X / Twitter) ---------------- */

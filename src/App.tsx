@@ -14,21 +14,18 @@ import {
 } from './components/TabSkeletons';
 import {
   ads as initialAds,
-  rides as initialRides,
   posts as initialPosts,
   streets,
   busLines,
   type Ad,
   type AdConversation,
   type LineId,
-  type Ride,
   type User,
 } from './data/mockData';
 import { OnboardingScreen } from './screens/OnboardingScreen';
 import { HomeScreen } from './screens/HomeScreen';
 import { AdsScreen } from './screens/AdsScreen';
 import { ServicesScreen } from './screens/ServicesScreen';
-import { RidesScreen } from './screens/RidesScreen';
 import { NotFoundScreen } from './screens/NotFoundScreen';
 import {
   INITIAL_SERVICE_PROVIDERS,
@@ -63,16 +60,13 @@ import {
   addServiceReviewInSupabase,
   approveServiceProviderInSupabase,
   createAdInSupabase,
-  createRideInSupabase,
   createServiceProviderInSupabase,
   deleteAdInSupabase,
-  deleteRideInSupabase,
   deleteServiceReviewInSupabase,
   dismissAdReportInSupabase,
   dismissReportedReviewInSupabase,
   fetchAdReportsFromSupabase,
   fetchAdsFromSupabase,
-  fetchRidesFromSupabase,
   fetchServiceProvidersFromSupabase,
   rejectOrDeleteServiceProviderInSupabase,
   replyServiceReviewInSupabase,
@@ -98,7 +92,6 @@ import {
 const ProfileScreen = lazy(() => import('./screens/ProfileScreen').then((m) => ({ default: m.ProfileScreen })));
 const ZditmScreen = lazy(() => import('./screens/ZditmScreen').then((m) => ({ default: m.ZditmScreen })));
 const AddAdModal = lazy(() => import('./screens/AddAdModal').then((m) => ({ default: m.AddAdModal })));
-const AddRideModal = lazy(() => import('./screens/AddRideModal').then((m) => ({ default: m.AddRideModal })));
 const ChatModal = lazy(() => import('./screens/ChatModal').then((m) => ({ default: m.ChatModal })));
 const AdDetailModal = lazy(() => import('./screens/AdDetailModal').then((m) => ({ default: m.AdDetailModal })));
 const MyAdsModal = lazy(() => import('./screens/MyAdsModal').then((m) => ({ default: m.MyAdsModal })));
@@ -261,13 +254,11 @@ export default function App() {
     home: true,
     ads: true,
     services: false,
-    rides: false,
   });
   const scrollPositions = useRef<Record<TabId, number>>({
     home: 0,
     ads: 0,
     services: 0,
-    rides: 0,
   });
   const [overlay, setOverlay] = useState<Overlay>(null);
   const [selectedZditmLine, setSelectedZditmLine] = useState<LineId>('M2');
@@ -276,7 +267,7 @@ export default function App() {
   const [frame, setFrame] = useState<HTMLDivElement | null>(null);
   const mainRef = useRef<HTMLElement>(null);
 
-  // Dynamic ads & rides list
+  // Dynamic ads list
   const [adsList, setAdsList] = useState<Ad[]>(initialAds);
   const [adReports, setAdReports] = useState<AdReportItem[]>(() => [
     {
@@ -288,8 +279,6 @@ export default function App() {
     },
   ]);
   const [likedAds, setLikedAds] = useState<Record<string, boolean>>({});
-  const [ridesList, setRidesList] = useState<Ride[]>(initialRides);
-  const [addRideOpen, setAddRideOpen] = useState(false);
 
   // Modals for Ads logic
   const [addAdOpen, setAddAdOpen] = useState(false);
@@ -375,9 +364,6 @@ export default function App() {
     void fetchServiceProvidersFromSupabase().then((remoteProviders) => {
       if (remoteProviders && remoteProviders.length > 0) setServiceProviders(remoteProviders);
     });
-    void fetchRidesFromSupabase().then((remoteRides) => {
-      if (remoteRides !== null) setRidesList(remoteRides);
-    });
   }, []);
 
   const refreshConversations = useCallback(() => {
@@ -432,7 +418,6 @@ export default function App() {
       myAdsOpen ||
       reportAd ||
       addAdOpen ||
-      addRideOpen ||
       chatAd ||
       conversationsOpen ||
       editAd ||
@@ -512,7 +497,6 @@ export default function App() {
       }),
     [closeWithAnimation, routeCategoryId, routeStreetName, tab],
   );
-  const closeAddRide = useCallback(() => closeWithAnimation('addRide', () => setAddRideOpen(false)), [closeWithAnimation]);
   const closeSelectedProvider = useCallback(
     () =>
       closeWithAnimation('selectedProvider', () => {
@@ -781,13 +765,6 @@ export default function App() {
         return;
       }
 
-      if (cleanPath === '/przejazdy') {
-        setSelectedAd(null);
-        setVisitedTabs((prev) => ({ ...prev, rides: true }));
-        setTab('rides');
-        return;
-      }
-
       // 3a. Mapa linii ZDiTM (/zditm/mapa, /zditm/mapa/m2, /zditm/mapa/m2/plac-dworcowy)
       if (cleanPath === '/zditm/mapa' || cleanPath.startsWith('/zditm/mapa/')) {
         const parts = cleanPath.split('/').filter(Boolean); // ['zditm', 'mapa', 'm2', 'plac-dworcowy']
@@ -938,7 +915,6 @@ export default function App() {
     { active: !!reserveAd, close: closeReserveAd },
     { active: !!editAd, close: closeEditAd },
     { active: !!sellerProfile, close: closeSellerProfile },
-    { active: addRideOpen, close: closeAddRide },
     { active: addProviderOpen, close: closeAddProvider },
     { active: !!selectedProvider, close: closeSelectedProvider },
     { active: addAdOpen, close: closeAddAd },
@@ -1015,11 +991,6 @@ export default function App() {
     setAdsList((prev) => prev.map((a) => (a.id === updatedAd.id ? updatedAd : a)));
     setSelectedAd((prev) => (prev && prev.id === updatedAd.id ? updatedAd : prev));
     void updateAdInSupabase(updatedAd);
-  }, []);
-
-  const handleDeleteRide = useCallback((rideId: string) => {
-    setRidesList((prev) => prev.filter((r) => r.id !== rideId));
-    void deleteRideInSupabase(rideId);
   }, []);
 
   // Handlers for Strefa Zaufanej Usługi
@@ -1226,9 +1197,6 @@ export default function App() {
     : [];
   const userActiveAdsCount = userAds.filter((a) => (a.status ?? 'active') === 'active').length;
   const userReservedAdsCount = userAds.filter((a) => a.status === 'reserved').length;
-  const userRidesCount = user
-    ? ridesList.filter((r) => r.driver.toLowerCase() === user.name.toLowerCase()).length
-    : 0;
 
   const handleTabChange = useCallback(
     (nextTab: TabId) => {
@@ -1434,19 +1402,10 @@ export default function App() {
       };
     }
 
-    if (tab === 'rides') {
-      return {
-        title: 'Wspólne przejazdy (Carpooling) Mińsk Mazowiecki ↔ Warszawa',
-        description:
-          'Dojeżdżaj wygodnie z sąsiadami z Mińska Mazowieckiego do Warszawy i po powiecie mińskim. Umawiaj wspólne trasy i oszczędzaj na paliwie.',
-        canonicalPath: '/przejazdy',
-      };
-    }
-
     return {
       title: 'mójMińsk — aplikacja mieszkańców Mińska Mazowieckiego',
       description:
-        'Hiperlokalna platforma sąsiedzka dla mieszkańców Mińska Mazowieckiego i Gminy Mińsk Mazowiecki: ogłoszenia lokalne, rozkład ZDiTM M2/M3/M4, pogoda GIOŚ i przejazdy.',
+        'Hiperlokalna platforma sąsiedzka dla mieszkańców Mińska Mazowieckiego i Gminy Mińsk Mazowiecki: ogłoszenia lokalne, zaufane usługi, rozkład ZDiTM M2/M3/M4 oraz pogoda GIOŚ.',
       canonicalPath: '/',
       jsonLd: {
         '@context': 'https://schema.org',
@@ -1470,7 +1429,6 @@ export default function App() {
       void import('./screens/MyAdsModal');
       void import('./screens/ZditmScreen');
       void import('./screens/AddAdModal');
-      void import('./screens/AddRideModal');
       void import('./screens/EditAdModal');
       void import('./screens/AdConversationsModal');
       void import('./screens/SellerProfileModal');
@@ -1513,7 +1471,6 @@ export default function App() {
               setMyAdsOpen(false);
               setReportAd(null);
               setAddAdOpen(false);
-              setAddRideOpen(false);
               setChatAd(null);
               setConversationsOpen(false);
               setEditAd(null);
@@ -1672,7 +1629,6 @@ export default function App() {
                   }}
                   city={user?.city || 'Mińsk Mazowiecki'}
                   adsList={adsList}
-                  ridesList={ridesList}
                   onAdClick={(ad) => {
                     setSelectedAd(ad);
                     navigateTo(buildAdUrl(ad));
@@ -1782,24 +1738,6 @@ export default function App() {
                       )
                     }
                     onApprovePendingProvider={handleApproveServiceProvider}
-                  />
-                </div>
-              )}
-
-              {visitedTabs.rides && (
-                <div className={tab === 'rides' ? 'min-h-full' : 'hidden'}>
-                  <RidesScreen
-                    user={user}
-                    onProfile={handleOpenProfileOrAuth}
-                    ridesList={ridesList}
-                    onDeleteRide={handleDeleteRide}
-                    onAuthRequired={(title, desc) =>
-                      setAuthModal({
-                        isOpen: true,
-                        actionTitle: title,
-                        actionDesc: desc,
-                      })
-                    }
                   />
                 </div>
               )}
@@ -1930,14 +1868,6 @@ export default function App() {
               }}
               unreadConversationsCount={unreadConversationsCount}
               onPreviewPublic={() => setSellerProfile({ name: user.name, street: user.street.name })}
-              onAddRide={() =>
-                requireAuth(
-                  'Dodaj wspólny przejazd',
-                  'Tylko mieszkańcy mogą oferować carpooling.',
-                  () => setAddRideOpen(true),
-                )
-              }
-              myRidesCount={userRidesCount}
               userAds={userAds}
             />
           </AsyncViewBoundary>
@@ -2221,27 +2151,6 @@ export default function App() {
                 setAdsList((prev) => [adWithAuthor, ...prev]);
                 void createAdInSupabase(adWithAuthor);
               }}
-            />
-          </AsyncViewBoundary>
-        )}
-
-        {user && addRideOpen && (
-          <AsyncViewBoundary
-            viewKey="modal-add-ride"
-            level={3}
-            isClosing={!!exitingScreens['addRide']}
-            skeleton={<ModalFormSkeleton />}
-          >
-            <AddRideModal
-              user={user}
-              rides={ridesList}
-              onClose={closeAddRide}
-              isClosing={!!exitingScreens['addRide']}
-              onRideCreated={(newRide) => {
-                setRidesList((prev) => [newRide, ...prev]);
-                void createRideInSupabase(newRide);
-              }}
-              onDeleteRide={handleDeleteRide}
             />
           </AsyncViewBoundary>
         )}

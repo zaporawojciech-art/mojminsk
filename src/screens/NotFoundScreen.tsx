@@ -1,4 +1,4 @@
-import { ArrowLeft, Bus, Compass, House, Megaphone, Car } from 'lucide-react';
+import { ArrowLeft, Bus, Compass, House, Megaphone, Wrench } from 'lucide-react';
 import { AppLink } from '../components/AppLink';
 import { SeoHead } from '../components/SeoHead';
 
@@ -70,15 +70,15 @@ export function NotFoundScreen({ onBackHome }: { onBackHome?: () => void }) {
           </AppLink>
 
           <AppLink
-            to="/przejazdy"
+            to="/uslugi"
             className="flex items-center gap-2.5 rounded-2xl bg-mist/70 p-3 hover:bg-mist transition-colors"
           >
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white text-ink shadow-2xs">
-              <Car className="h-4 w-4" />
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white text-emerald-700 shadow-2xs">
+              <Wrench className="h-4 w-4" />
             </span>
             <div>
-              <p className="text-[12.5px] font-bold text-ink">Przejazdy</p>
-              <p className="text-[10.5px] text-ink-400">Mińsk ↔ Warszawa</p>
+              <p className="text-[12.5px] font-bold text-ink">Zaufane usługi</p>
+              <p className="text-[10.5px] text-ink-400">Sprawdzeni fachowcy</p>
             </div>
           </AppLink>
         </div>
