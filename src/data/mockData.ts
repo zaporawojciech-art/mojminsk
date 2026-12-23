@@ -937,48 +937,6 @@ export const liveAlert: {
   time: string;
 } | null = null;
 
-export interface PollOption {
-  id: string;
-  name: string;
-  votes: number;
-}
-
-export interface PollItem {
-  id: string;
-  title: string;
-  author: string;
-  authorStreet: string;
-  createdAt: string;
-  expiresAt: string;
-  durationDays: number;
-  options: PollOption[];
-  totalVotes: number;
-  category?: 'city' | 'neighborhood' | 'culture' | 'investments';
-  isOfficial?: boolean;
-}
-
-export const initialPolls: PollItem[] = [];
-
-export const isPollActive = (p: PollItem): boolean => {
-  return new Date(p.expiresAt).getTime() > Date.now();
-};
-
-export const getPollTimeLeftLabel = (p: PollItem): string => {
-  const diffMs = new Date(p.expiresAt).getTime() - Date.now();
-  if (diffMs <= 0) return 'Zakończona';
-  const diffHours = Math.floor(diffMs / 3600000);
-  if (diffHours < 24) return `Zostało: ${diffHours} godz.`;
-  const diffDays = Math.ceil(diffMs / 86400000);
-  return `Zostało: ${diffDays} ${diffDays === 1 ? 'dzień' : diffDays < 5 ? 'dni' : 'dni'}`;
-};
-
-export const poll: {
-  title: string;
-  total: number;
-  daysLeft: number;
-  options: PollOption[];
-} | null = null;
-
 /* ---------------- Ogłoszenia ---------------- */
 export interface Ad {
   id: string;

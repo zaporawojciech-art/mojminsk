@@ -5,7 +5,6 @@ import {
   LogOut,
   Megaphone,
   MessageCircle,
-  Vote,
   Wrench,
 } from 'lucide-react';
 import type { TabId } from './BottomNav';
@@ -24,7 +23,6 @@ interface DesktopTopNavbarProps {
   onOpenConversations: () => void;
   onAddNewAd: () => void;
   onOpenZditm: () => void;
-  onOpenPolls: () => void;
   onProfileClick: () => void;
   onLogout?: () => void;
   searchQuery?: string;
@@ -41,7 +39,6 @@ export function DesktopTopNavbar({
   unreadCount = 0,
   onOpenConversations,
   onOpenZditm,
-  onOpenPolls,
   onProfileClick,
   onLogout,
 }: DesktopTopNavbarProps) {
@@ -130,21 +127,6 @@ export function DesktopTopNavbar({
               <span className="ml-0.5 rounded-md bg-emerald-100 px-1.5 py-0.2 text-[9.5px] font-black text-emerald-800 uppercase tracking-wider">
                 Live
               </span>
-            </a>
-
-            {/* Ankiety */}
-            <a
-              href="/ankiety"
-              onClick={(e) => {
-                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                e.preventDefault();
-                onCloseAllLayers?.();
-                onOpenPolls();
-              }}
-              className="hidden 2xl:flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[12px] xl:text-[12.5px] font-bold text-ink-600 hover:bg-mist hover:text-ink transition-all whitespace-nowrap cursor-pointer"
-            >
-              <Vote className="h-3.5 w-3.5 text-coral-700 shrink-0" />
-              <span>Ankiety</span>
             </a>
           </nav>
         </div>

@@ -23,9 +23,6 @@ import {
   type LineId,
   type Ride,
   type User,
-  type PollItem,
-  initialPolls,
-  isPollActive,
 } from './data/mockData';
 import { OnboardingScreen } from './screens/OnboardingScreen';
 import { HomeScreen } from './screens/HomeScreen';
@@ -65,9 +62,7 @@ import {
 import {
   addServiceReviewInSupabase,
   approveServiceProviderInSupabase,
-  castPollVoteInSupabase,
   createAdInSupabase,
-  createPollInSupabase,
   createRideInSupabase,
   createServiceProviderInSupabase,
   deleteAdInSupabase,
@@ -77,7 +72,6 @@ import {
   dismissReportedReviewInSupabase,
   fetchAdReportsFromSupabase,
   fetchAdsFromSupabase,
-  fetchPollsFromSupabase,
   fetchRidesFromSupabase,
   fetchServiceProvidersFromSupabase,
   rejectOrDeleteServiceProviderInSupabase,
@@ -115,8 +109,6 @@ const SellerProfileModal = lazy(() => import('./screens/SellerProfileModal').the
 const AdFiltersModal = lazy(() => import('./screens/AdFiltersModal').then((m) => ({ default: m.AdFiltersModal })));
 const ReserveAdModal = lazy(() => import('./screens/ReserveAdModal').then((m) => ({ default: m.ReserveAdModal })));
 const InstallAppModal = lazy(() => import('./screens/InstallAppModal').then((m) => ({ default: m.InstallAppModal })));
-const PollsModal = lazy(() => import('./screens/PollsModal').then((m) => ({ default: m.PollsModal })));
-const AddPollModal = lazy(() => import('./screens/AddPollModal').then((m) => ({ default: m.AddPollModal })));
 const LegalScreen = lazy(() => import('./screens/LegalScreen').then((m) => ({ default: m.LegalScreen })));
 const ZditmMapScreen = lazy(() => import('./screens/ZditmMapScreen').then((m) => ({ default: m.ZditmMapScreen })));
 const ServiceProviderModal = lazy(() =>
@@ -326,36 +318,6 @@ export default function App() {
   });
   const [desktopSearchQuery, setDesktopSearchQuery] = useState('');
 
-  // Community Polls State
-  const [polls, setPolls] = useState<PollItem[]>(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        localStorage.removeItem('mojminsk_polls');
-        const stored = localStorage.getItem('mojminsk_polls_v2');
-        if (stored) return JSON.parse(stored);
-      } catch {
-        // fallback
-      }
-    }
-    return initialPolls;
-  });
-
-  const [userVotes, setUserVotes] = useState<Record<string, string>>(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        localStorage.removeItem('mojminsk_poll_votes');
-        const stored = localStorage.getItem('mojminsk_poll_votes_v2');
-        if (stored) return JSON.parse(stored);
-      } catch {
-        // fallback
-      }
-    }
-    return {};
-  });
-
-  const [pollsModalOpen, setPollsModalOpen] = useState(false);
-  const [addPollModalOpen, setAddPollModalOpen] = useState(false);
-
   // Strefa Zaufanej Usługi (Katalog Fachowców)
   const [serviceProviders, setServiceProviders] = useState<ServiceProvider[]>(() => {
     if (typeof window !== 'undefined') {
@@ -416,9 +378,6 @@ export default function App() {
     void fetchRidesFromSupabase().then((remoteRides) => {
       if (remoteRides !== null) setRidesList(remoteRides);
     });
-    void fetchPollsFromSupabase().then((remotePolls) => {
-      if (remotePolls !== null) setPolls(remotePolls);
-    });
   }, []);
 
   const refreshConversations = useCallback(() => {
@@ -451,45 +410,6 @@ export default function App() {
     return () => navigator.serviceWorker.removeEventListener('message', handleMsg);
   }, []);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem('mojminsk_polls_v2', JSON.stringify(polls));
-    } catch {}
-  }, [polls]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('mojminsk_poll_votes_v2', JSON.stringify(userVotes));
-    } catch {}
-  }, [userVotes]);
-
-  const handleVote = useCallback(
-    (pollId: string, optionId: string) => {
-      requireAuth(
-        'Głosowanie w ankietach',
-        'Głosować mogą wyłącznie mieszkańcy Mińska Mazowieckiego, aby zapewnić rzetelne i reprezentatywne wyniki.',
-        () => {
-          setUserVotes((prev) => ({ ...prev, [pollId]: optionId }));
-          setPolls((prev) =>
-            prev.map((p) => {
-              if (p.id !== pollId) return p;
-              return {
-                ...p,
-                totalVotes: p.totalVotes + 1,
-                options: p.options.map((opt) =>
-                  opt.id === optionId ? { ...opt, votes: opt.votes + 1 } : opt
-                ),
-              };
-            })
-          );
-          const voterKey = user ? `${user.name}_${user.street.name}` : 'anon';
-          void castPollVoteInSupabase(pollId, optionId, voterKey);
-        },
-      );
-    },
-    [requireAuth, user],
-  );
-
   // 1. Reset main container scroll immediately upon opening root overlays or legal documents
   useLayoutEffect(() => {
     if ((overlay || legalView) && mainRef.current) {
@@ -519,9 +439,7 @@ export default function App() {
       sellerProfile ||
       reserveAd ||
       filtersModalOpen ||
-      installModalOpen ||
-      pollsModalOpen ||
-      addPollModalOpen
+      installModalOpen
   );
 
   const [exitingScreens, setExitingScreens] = useState<Record<string, boolean>>({});
@@ -632,17 +550,6 @@ export default function App() {
       }),
     [closeWithAnimation, tab],
   );
-  const closeAddPoll = useCallback(() => closeWithAnimation('addPoll', () => setAddPollModalOpen(false)), [closeWithAnimation]);
-  const closePollsModal = useCallback(
-    () =>
-      closeWithAnimation('pollsModal', () => {
-        setPollsModalOpen(false);
-        if (window.location.pathname === '/ankiety') {
-          navigateTo(TAB_PATHS[tab], { replace: true });
-        }
-      }),
-    [closeWithAnimation, tab],
-  );
   const closeMyAds = useCallback(
     () =>
       closeWithAnimation('myAds', () => {
@@ -682,12 +589,6 @@ export default function App() {
     }
   }, [overlay, closeOverlay, navigateTo]);
 
-  const handlePollCreated = useCallback((newPoll: PollItem) => {
-    setPolls((prev) => [newPoll, ...prev]);
-    void createPollInSupabase(newPoll);
-    closeAddPoll();
-  }, [closeAddPoll]);
-
   // Synchronizacja paska adresu URL (Deep Linking + Browser History API) ze stanem aplikacji
   const syncStateFromLocation = useCallback(
     (pathname: string) => {
@@ -716,7 +617,6 @@ export default function App() {
       ) {
         setOverlay(null);
       }
-      setPollsModalOpen(false);
       if (cleanPath !== '/moje-ogloszenia') {
         setMyAdsOpen(false);
       }
@@ -938,12 +838,7 @@ export default function App() {
         return;
       }
 
-      // 4. Ankiety, Profil, Moje Ogłoszenia, Wiadomości, Profil Sąsiada
-      if (cleanPath === '/ankiety') {
-        setPollsModalOpen(true);
-        return;
-      }
-
+      // 4. Profil, Moje Ogłoszenia, Wiadomości, Profil Sąsiada
       if (cleanPath === '/profil') {
         const currentUser = userRef.current;
         if (!currentUser) {
@@ -1043,7 +938,6 @@ export default function App() {
     { active: !!reserveAd, close: closeReserveAd },
     { active: !!editAd, close: closeEditAd },
     { active: !!sellerProfile, close: closeSellerProfile },
-    { active: addPollModalOpen, close: closeAddPoll },
     { active: addRideOpen, close: closeAddRide },
     { active: addProviderOpen, close: closeAddProvider },
     { active: !!selectedProvider, close: closeSelectedProvider },
@@ -1052,7 +946,6 @@ export default function App() {
     { active: filtersModalOpen, close: closeFiltersModal },
     { active: conversationsOpen, close: closeConversations },
     { active: myAdsOpen, close: closeMyAds },
-    { active: pollsModalOpen, close: closePollsModal },
     { active: !!overlay, close: closeOverlay },
   ];
   const depth = layers.filter((l) => l.active).length;
@@ -1501,15 +1394,6 @@ export default function App() {
       };
     }
 
-    if (pollsModalOpen) {
-      return {
-        title: 'Ankiety i plebiscyty miejskie — Mińsk Mazowiecki',
-        description:
-          'Głosuj w ankietach sąsiedzkich i sprawdzaj wyniki rankingów mieszkańców Mińska Mazowieckiego.',
-        canonicalPath: '/ankiety',
-      };
-    }
-
     if (tab === 'ads') {
       if (routeStreetName !== 'all') {
         const streetCanonical = `/ogloszenia/ulica/${slugify(routeStreetName)}`;
@@ -1595,8 +1479,6 @@ export default function App() {
       void import('./screens/ReserveAdModal');
       void import('./screens/ReportAdModal');
       void import('./screens/InstallAppModal');
-      void import('./screens/PollsModal');
-      void import('./screens/AddPollModal');
       void import('./screens/LegalScreen');
       void import('./screens/ServiceProviderModal');
       void import('./screens/AddServiceProviderModal');
@@ -1639,8 +1521,6 @@ export default function App() {
               setReserveAd(null);
               setFiltersModalOpen(false);
               setInstallModalOpen(false);
-              setPollsModalOpen(false);
-              setAddPollModalOpen(false);
             }}
             user={user}
             unreadCount={unreadConversationsCount}
@@ -1671,10 +1551,6 @@ export default function App() {
               setSelectedZditmStop(undefined);
               setOverlay('zditmMap');
               navigateTo(buildZditmMapUrl('M2'));
-            }}
-            onOpenPolls={() => {
-              setPollsModalOpen(true);
-              navigateTo('/ankiety');
             }}
             onProfileClick={handleOpenProfileOrAuth}
             onLogout={() => handleUpdateUser(null)}
@@ -1793,13 +1669,6 @@ export default function App() {
                     setSelectedZditmLine(nextLine);
                     setOverlay('zditmMap');
                     navigateTo(buildZditmMapUrl(nextLine));
-                  }}
-                  polls={polls}
-                  userVotes={userVotes}
-                  onVote={handleVote}
-                  onOpenPolls={() => {
-                    setPollsModalOpen(true);
-                    navigateTo('/ankiety');
                   }}
                   city={user?.city || 'Mińsk Mazowiecki'}
                   adsList={adsList}
@@ -1948,10 +1817,6 @@ export default function App() {
                 setOverlay('zditmMap');
                 navigateTo(buildZditmMapUrl(targetLine));
               }}
-              onOpenPolls={() => {
-                setPollsModalOpen(true);
-                navigateTo('/ankiety');
-              }}
               onAddNewAd={() =>
                 requireAuth(
                   'Dodaj ogłoszenie',
@@ -2073,15 +1938,6 @@ export default function App() {
                 )
               }
               myRidesCount={userRidesCount}
-              onOpenPolls={() => setPollsModalOpen(true)}
-              onAddPoll={() =>
-                requireAuth(
-                  'Utwórz ankietę sąsiedzką',
-                  'Tworzenie ankiet i plebiscytów wymaga konta mieszkańca.',
-                  () => setAddPollModalOpen(true),
-                )
-              }
-              activePollsCount={polls.filter(isPollActive).length}
               userAds={userAds}
             />
           </AsyncViewBoundary>
@@ -2165,31 +2021,6 @@ export default function App() {
           </AsyncViewBoundary>
         )}
 
-        {user && pollsModalOpen && (
-          <AsyncViewBoundary
-            viewKey="modal-polls"
-            level={1}
-            isClosing={!!exitingScreens['pollsModal']}
-            skeleton={<OverlaySkeleton />}
-          >
-            <PollsModal
-              user={user}
-              polls={polls}
-              userVotes={userVotes}
-              onVote={handleVote}
-              onClose={closePollsModal}
-              onAddPoll={() =>
-                requireAuth(
-                  'Utwórz ankietę sąsiedzką',
-                  'Tworzenie ankiet i plebiscytów wymaga konta mieszkańca.',
-                  () => setAddPollModalOpen(true),
-                )
-              }
-              isClosing={!!exitingScreens['pollsModal']}
-            />
-          </AsyncViewBoundary>
-        )}
-
         {/* LEVEL 2 (z-[52]): Views opened from Tabs OR nested inside Level 1 (e.g. from Profile / ZDiTM) */}
         {user && myAdsOpen && (
           <AsyncViewBoundary
@@ -2264,22 +2095,6 @@ export default function App() {
                   onlyFree: false,
                 })
               }
-            />
-          </AsyncViewBoundary>
-        )}
-
-        {user && addPollModalOpen && (
-          <AsyncViewBoundary
-            viewKey="modal-add-poll"
-            level={2}
-            isClosing={!!exitingScreens['addPoll']}
-            skeleton={<ModalFormSkeleton />}
-          >
-            <AddPollModal
-              user={user}
-              onClose={closeAddPoll}
-              onPollCreated={handlePollCreated}
-              isClosing={!!exitingScreens['addPoll']}
             />
           </AsyncViewBoundary>
         )}

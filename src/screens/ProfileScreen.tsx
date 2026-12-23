@@ -12,7 +12,6 @@ import {
   MessageCircle,
   Plus,
   ShieldCheck,
-  Vote,
 } from 'lucide-react';
 import {
   avatarUrl,
@@ -43,9 +42,6 @@ interface ProfileScreenProps {
   onPreviewPublic?: () => void;
   onAddRide?: () => void;
   myRidesCount?: number;
-  onOpenPolls?: () => void;
-  onAddPoll?: () => void;
-  activePollsCount?: number;
   onLogout?: () => void;
   userAds?: Ad[];
   isClosing?: boolean;
@@ -66,9 +62,6 @@ export function ProfileScreen({
   onPreviewPublic: _onPreviewPublic,
   onAddRide,
   myRidesCount = 0,
-  onOpenPolls,
-  onAddPoll,
-  activePollsCount = 0,
   onLogout,
   userAds = [],
   isClosing = false,
@@ -367,23 +360,6 @@ export function ProfileScreen({
                   <ChevronRight className="h-4 w-4 text-ink-300" />
                 </button>
               </li>
-              {onOpenPolls && (
-                <li>
-                  <button
-                    onClick={onOpenPolls}
-                    className="flex w-full items-center gap-3 px-4 py-3.5 text-left"
-                  >
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-sand-100 text-ink">
-                      <Vote className="h-[18px] w-[18px]" />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-[14.5px] font-semibold text-ink">Ankiety mieszkańców</p>
-                      <p className="text-[11.5px] text-ink-400">Głosuj i sprawdzaj wyniki</p>
-                    </div>
-                    <ChevronRight className="h-4 w-4 text-ink-300" />
-                  </button>
-                </li>
-              )}
             </ul>
           </div>
 
@@ -574,24 +550,6 @@ export function ProfileScreen({
                       <p className="text-[11px] text-ink-500 mt-0.5">Carpooling do Warszawy</p>
                     </div>
                   </button>
-
-                  {onAddPoll && (
-                    <button
-                      type="button"
-                      onClick={onAddPoll}
-                      className="flex items-start gap-3 rounded-xl bg-mist/60 border border-mist-200 p-3.5 text-left hover:bg-mist transition-colors"
-                    >
-                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-sand-200 text-ink">
-                        <Vote className="h-4 w-4" />
-                      </span>
-                      <div>
-                        <p className="text-[13px] font-bold text-ink">Utwórz ankietę</p>
-                        <p className="text-[11px] text-ink-500 mt-0.5">
-                          {activePollsCount} aktywnych głosowań
-                        </p>
-                      </div>
-                    </button>
-                  )}
                 </div>
               </div>
 

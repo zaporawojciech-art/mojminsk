@@ -618,8 +618,8 @@ function PrivacyContent() {
         </p>
         <ul className="list-disc list-inside space-y-1.5 pl-2 text-xs text-ink-700">
           <li>
-            <strong>Pamięć lokalna (localStorage):</strong> przechowywanie stanu zalogowania, ulubionych
-            przystanków ZDiTM w Mińsku Mazowieckim oraz oddanych głosów w ankietach mieszkańców.
+            <strong>Pamięć lokalna (localStorage):</strong> przechowywanie stanu zalogowania oraz
+            ulubionych przystanków ZDiTM w Mińsku Mazowieckim.
           </li>
           <li>
             <strong>Service Worker Cache:</strong> zapisywanie plików statycznych aplikacji w celu

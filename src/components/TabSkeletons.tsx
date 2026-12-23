@@ -57,7 +57,7 @@ export function HomeSkeleton() {
         <Bone className="h-24 w-full rounded-3xl" />
       </div>
 
-      {/* Poll / News Card Skeleton */}
+      {/* News / Featured Card Skeleton */}
       <div className="px-5 space-y-3">
         <Bone className="h-5 w-36 rounded-lg" />
         <Bone className="h-52 w-full rounded-4xl" />

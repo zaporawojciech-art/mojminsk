@@ -5,7 +5,6 @@ Allow: /ogloszenia/kategoria/
 Allow: /ogloszenia/ulica/
 Allow: /przejazdy
 Allow: /zditm
-Allow: /ankiety
 
 # Blokada ścieżek prywatnych, sesyjnych i formularzy edycji
 Disallow: /profil

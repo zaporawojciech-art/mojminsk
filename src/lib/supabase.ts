@@ -1,7 +1,6 @@
 import {
   formatRelativeChatTime,
   type Ad,
-  type PollItem,
   type Post,
   type PostComment,
   type Ride,
@@ -237,111 +236,6 @@ export async function dismissAdReportInSupabase(reportId: string): Promise<boole
 export async function incrementAdViewsInSupabase(adId: string): Promise<number | null> {
   const res = await supabaseRpc<number>('zwieksz_wyswietlenia_ogloszenia', { p_ad_id: adId });
   return res.data;
-}
-
-/* ---------------- 3. Ankiety Społecznościowe (Polls) ---------------- */
-
-interface DbPollOption {
-  option_id: string;
-  name: string;
-  votes: number;
-  sort_order: number;
-}
-
-interface DbPoll {
-  id: string;
-  title: string;
-  author: string;
-  author_street: string;
-  category: 'city' | 'neighborhood' | 'culture' | 'investments';
-  is_official: boolean;
-  duration_days: number;
-  total_votes: number;
-  created_at: string;
-  expires_at: string;
-  poll_options: DbPollOption[];
-}
-
-export async function fetchPollsFromSupabase(): Promise<PollItem[] | null> {
-  const rows = await restFetch<DbPoll[]>(
-    'polls?select=*,poll_options(option_id,name,votes,sort_order)&order=created_at.desc',
-  );
-  if (!rows) return null;
-  return rows.map((r) => ({
-    id: r.id,
-    title: r.title,
-    author: r.author,
-    authorStreet: r.author_street,
-    createdAt: r.created_at,
-    expiresAt: r.expires_at,
-    durationDays: r.duration_days,
-    totalVotes: r.total_votes,
-    category: r.category,
-    isOfficial: r.is_official,
-    options: (r.poll_options || [])
-      .sort((a, b) => a.sort_order - b.sort_order)
-      .map((o) => ({
-        id: o.option_id,
-        name: o.name,
-        votes: o.votes,
-      })),
-  }));
-}
-
-export async function createPollInSupabase(poll: PollItem): Promise<void> {
-  await restFetch(
-    'polls',
-    {
-      method: 'POST',
-      body: JSON.stringify({
-        id: poll.id,
-        title: poll.title,
-        author: poll.author,
-        author_street: poll.authorStreet,
-        category: poll.category ?? 'neighborhood',
-        is_official: poll.isOfficial ?? false,
-        duration_days: poll.durationDays,
-        total_votes: poll.totalVotes,
-        created_at: poll.createdAt,
-        expires_at: poll.expiresAt,
-      }),
-    },
-    'return=minimal',
-  );
-
-  if (poll.options.length > 0) {
-    await restFetch(
-      'poll_options',
-      {
-        method: 'POST',
-        body: JSON.stringify(
-          poll.options.map((o, idx) => ({
-            poll_id: poll.id,
-            option_id: o.id,
-            name: o.name,
-            votes: o.votes,
-            sort_order: idx + 1,
-          })),
-        ),
-      },
-      'return=minimal',
-    );
-  }
-}
-
-export async function castPollVoteInSupabase(
-  pollId: string,
-  optionId: string,
-  voterKey: string,
-): Promise<void> {
-  await restFetch('rpc/cast_poll_vote', {
-    method: 'POST',
-    body: JSON.stringify({
-      p_poll_id: pollId,
-      p_option_id: optionId,
-      p_voter_key: voterKey,
-    }),
-  });
 }
 
 /* ---------------- 4. Strefa Przejazdu (Carpooling) ---------------- */

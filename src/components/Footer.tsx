@@ -6,7 +6,6 @@ import { AppLink } from './AppLink';
 export interface FooterProps {
   onTabChange?: (tab: TabId) => void;
   onOpenZditm?: (line?: LineId) => void;
-  onOpenPolls?: () => void;
   onAddNewAd?: () => void;
   onOpenLegal?: (doc: 'terms' | 'privacy') => void;
 }
@@ -22,7 +21,6 @@ const EMERGENCY_NUMBERS = [
 export function Footer({
   onTabChange,
   onOpenZditm,
-  onOpenPolls,
   onOpenLegal,
 }: FooterProps) {
   const handleNavClick = (tabId: TabId, e: React.MouseEvent) => {
@@ -84,13 +82,6 @@ export function Footer({
               className="hover:text-coral-600 transition-colors cursor-pointer"
             >
               Komunikacja miejska
-            </button>
-            <button
-              type="button"
-              onClick={() => onOpenPolls?.()}
-              className="hover:text-coral-600 transition-colors cursor-pointer"
-            >
-              Ankiety
             </button>
             <a
               href="mailto:kontakt@mojminsk.app"

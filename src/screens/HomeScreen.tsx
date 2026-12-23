@@ -4,7 +4,6 @@ import {
   ArrowRightLeft,
   Bus,
   Car,
-  Check,
   ChevronDown,
   ChevronUp,
   Droplets,
@@ -15,13 +14,11 @@ import {
   Plus,
   RefreshCw,
   ShieldCheck,
-  Sparkles,
   Star,
   Sun,
   Tag,
   TriangleAlert,
   Users,
-  Vote,
   Wrench,
   X,
 } from 'lucide-react';
@@ -40,15 +37,11 @@ import {
   getCurrentTimetableDay,
   getNextScheduledBus,
   getOfficialStopTimetable,
-  getPollTimeLeftLabel,
-  initialPolls,
-  isPollActive,
   liveAlert,
   formatResidentLabel,
   rides as initialRides,
   type Ad,
   type LineId,
-  type PollItem,
   type Ride,
   type User,
 } from '../data/mockData';
@@ -1109,245 +1102,12 @@ function DesktopZditmWidget({ onOpenFull, onOpenMap }: DesktopZditmWidgetProps) 
   );
 }
 
-function FeaturedPollCard({
-  pollItem,
-  userVoteId,
-  onVote,
-  onOpenPolls,
-  totalActiveCount,
-  compact = false,
-}: {
-  pollItem: PollItem | null;
-  userVoteId?: string;
-  onVote?: (pollId: string, optionId: string) => void;
-  onOpenPolls?: () => void;
-  totalActiveCount: number;
-  compact?: boolean;
-}) {
-  const [localVote, setLocalVote] = useState<string | null>(null);
-  const votedOptionId = userVoteId || localVote;
-
-  if (!pollItem) {
-    if (compact) {
-      return (
-        <section className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-2xl bg-white px-5 py-4 border border-mist-200 shadow-xs">
-          <div className="flex items-center gap-3.5 min-w-0">
-            <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-sand-100 to-coral-100/70 text-coral-700 ring-1 ring-sand-200/80">
-              <Vote className="h-5 w-5" aria-hidden />
-            </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <h2 className="font-display text-[15px] font-extrabold tracking-tight text-ink truncate">
-                  Głosowanie sąsiadów
-                </h2>
-                <span className="shrink-0 rounded-md bg-mist px-2 py-0.5 text-[10px] font-bold text-ink-500">
-                  0 aktywnych
-                </span>
-              </div>
-              <p className="mt-0.5 text-[12px] text-ink-500">
-                Brak aktywnych ankiet — zaproponuj pytanie dla mieszkańców Mińska lub sprawdź archiwum wyników.
-              </p>
-            </div>
-          </div>
-
-          {onOpenPolls && (
-            <button
-              type="button"
-              onClick={onOpenPolls}
-              className="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-mist/70 px-4 py-2.5 text-[12px] font-bold text-ink hover:bg-ink hover:text-white transition-colors cursor-pointer group"
-            >
-              <span>Przejdź do ankiet</span>
-              <ArrowRight className="h-3.5 w-3.5 text-coral-700 group-hover:text-coral-200 transition-colors" aria-hidden />
-            </button>
-          )}
-        </section>
-      );
-    }
-
-    return (
-      <section className="mx-5 flex flex-col justify-between bg-white border border-mist-200 rounded-3xl p-5 shadow-card overflow-hidden">
-        <div className="flex items-center justify-between gap-2 border-b border-mist-100 pb-2.5">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-sand-100 text-coral-700">
-              <Vote className="h-3.5 w-3.5" aria-hidden />
-            </span>
-            <h2 className="font-display text-[15px] font-extrabold tracking-tight text-ink truncate">
-              Głosowanie sąsiadów
-            </h2>
-          </div>
-          <span className="shrink-0 rounded-md bg-mist px-2 py-0.5 text-[10px] font-bold text-ink-500">
-            0 aktywnych
-          </span>
-        </div>
-
-        <div className="flex flex-1 flex-col items-center justify-center py-6 text-center">
-          <div className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-sand-100 to-coral-100/70 text-coral-700 ring-1 ring-sand-200/80">
-            <Vote className="h-5 w-5" aria-hidden />
-          </div>
-          <p className="mt-3 font-display text-[14.5px] font-bold text-ink">
-            Brak aktywnych ankiet
-          </p>
-          <p className="mt-1 max-w-[260px] text-[11.5px] leading-relaxed text-ink-500">
-            Zaproponuj pytanie dla mieszkańców Mińska lub sprawdź wyniki zakończonych głosowań.
-          </p>
-        </div>
-
-        {onOpenPolls && (
-          <button
-            type="button"
-            onClick={onOpenPolls}
-            className="flex w-full items-center justify-between rounded-xl bg-mist/60 px-3.5 py-2.5 text-left hover:bg-ink hover:text-white transition-colors cursor-pointer group"
-          >
-            <span className="text-[12px] font-bold text-ink group-hover:text-white transition-colors">
-              Przejdź do ankiet
-            </span>
-            <span className="flex items-center gap-1 text-[11.5px] font-bold text-coral-700 group-hover:text-coral-200 transition-colors">
-              Archiwum i wyniki <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-            </span>
-          </button>
-        )}
-      </section>
-    );
-  }
-
-  const isVoted = Boolean(votedOptionId);
-  const totalVotes = pollItem.totalVotes + (!userVoteId && localVote ? 1 : 0);
-  const timeLeft = getPollTimeLeftLabel(pollItem);
-
-  const handleVote = (optionId: string) => {
-    if (isVoted) return;
-    setLocalVote(optionId);
-    onVote?.(pollItem.id, optionId);
-  };
-
-  return (
-    <section
-      className={cn(
-        'flex flex-col justify-between bg-white border border-mist-200 overflow-hidden',
-        compact ? 'h-full rounded-2xl p-4 shadow-xs' : 'mx-5 rounded-3xl p-5 shadow-card',
-      )}
-    >
-      <div>
-        <div className="flex items-center justify-between gap-2 border-b border-mist-100 pb-2.5">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-sand-100 text-coral-700">
-              {pollItem.isOfficial ? (
-                <Sparkles className="h-3.5 w-3.5 text-amber-600" aria-hidden />
-              ) : (
-                <Vote className="h-3.5 w-3.5" aria-hidden />
-              )}
-            </span>
-            <h2 className="font-display text-[15px] font-extrabold tracking-tight text-ink truncate">
-              {pollItem.isOfficial ? 'Ankieta tygodnia' : 'Głosowanie sąsiadów'}
-            </h2>
-          </div>
-          <span className="shrink-0 rounded-md bg-sand-100 px-2 py-0.5 text-[10px] font-bold text-ink-600">
-            {totalVotes} głosów · {timeLeft}
-          </span>
-        </div>
-
-        <h3
-          className={cn(
-            'mt-3 font-display font-bold leading-snug text-ink',
-            compact ? 'text-[15px]' : 'text-[18px]',
-          )}
-        >
-          {pollItem.title}
-        </h3>
-
-        <div className={cn('mt-3', compact ? 'grid grid-cols-1 sm:grid-cols-2 gap-2' : 'space-y-2')}>
-          {pollItem.options.map((o) => {
-            const isMyChoice = votedOptionId === o.id;
-            const optVotes = o.votes + (!userVoteId && localVote === o.id ? 1 : 0);
-            const pct = totalVotes > 0 ? Math.round((optVotes / totalVotes) * 100) : 0;
-
-            return (
-              <button
-                key={o.id}
-                type="button"
-                disabled={isVoted}
-                onClick={() => handleVote(o.id)}
-                className={cn(
-                  'relative w-full overflow-hidden rounded-xl border text-left transition-all cursor-pointer',
-                  compact ? 'px-3 py-2' : 'px-3.5 py-2.5',
-                  !isVoted
-                    ? 'border-mist-200 bg-mist/40 hover:border-coral-300 hover:bg-sand-100/60 active:scale-[.99]'
-                    : isMyChoice
-                      ? 'border-ink bg-white shadow-2xs'
-                      : 'border-mist-200 bg-mist/30',
-                )}
-              >
-                {isVoted && (
-                  <span
-                    className={cn(
-                      'absolute inset-y-0 left-0 transition-[width] duration-700 ease-out pointer-events-none',
-                      isMyChoice ? 'bg-coral-200/80' : 'bg-sand-200/65',
-                    )}
-                    style={{ width: `${pct}%` }}
-                    aria-hidden
-                  />
-                )}
-                <span
-                  className={cn(
-                    'relative z-10 flex items-center justify-between gap-2 font-semibold',
-                    compact ? 'text-[12.5px]' : 'text-[13.5px]',
-                  )}
-                >
-                  <span className="flex items-center gap-2 min-w-0 flex-1">
-                    <span
-                      className={cn(
-                        'grid h-4 w-4 shrink-0 place-items-center rounded-full border',
-                        isMyChoice
-                          ? 'border-ink bg-ink text-white'
-                          : 'border-mist-300 bg-white',
-                      )}
-                      aria-hidden
-                    >
-                      {isMyChoice && <Check className="h-2.5 w-2.5" strokeWidth={3} />}
-                    </span>
-                    <span className="truncate text-ink">{o.name}</span>
-                  </span>
-                  {isVoted && (
-                    <span className="flex items-center gap-1.5 shrink-0 tabular-nums">
-                      <span className="text-[11px] font-medium text-ink-500">({optVotes})</span>
-                      <span className="font-bold text-ink">{pct}%</span>
-                    </span>
-                  )}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {onOpenPolls && (
-        <button
-          type="button"
-          onClick={onOpenPolls}
-          className="mt-3 flex w-full items-center justify-between rounded-xl bg-mist/60 px-3.5 py-2.5 hover:bg-mist transition-colors cursor-pointer"
-        >
-          <span className="text-[11.5px] font-bold text-ink">
-            Wszystkie ankiety ({totalActiveCount})
-          </span>
-          <span className="flex items-center gap-1 text-[11px] font-bold text-coral-700">
-            Archiwum i wyniki <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-          </span>
-        </button>
-      )}
-    </section>
-  );
-}
-
 interface HomeScreenProps {
   user: User | null;
   onTab: (t: TabId) => void;
   onProfile: () => void;
   onZditm?: (line?: LineId, stopName?: string) => void;
   onZditmMap?: (line?: LineId) => void;
-  polls?: PollItem[];
-  userVotes?: Record<string, string>;
-  onVote?: (pollId: string, optionId: string) => void;
-  onOpenPolls?: () => void;
   city?: string;
   adsList?: Ad[];
   ridesList?: Ride[];
@@ -1364,10 +1124,6 @@ export function HomeScreen({
   onProfile,
   onZditm,
   onZditmMap,
-  polls = initialPolls,
-  userVotes = {},
-  onVote,
-  onOpenPolls,
   city = 'Mińsk Mazowiecki',
   adsList = initialAds,
   ridesList = initialRides,
@@ -1378,12 +1134,6 @@ export function HomeScreen({
 }: HomeScreenProps) {
   const [desktopAlertDismissed, setDesktopAlertDismissed] = useState(false);
   const { weather, refreshing, refresh } = useWeather();
-
-  const activePolls = polls
-    .filter((p) => isPollActive(p))
-    .sort((a, b) => b.totalVotes - a.totalVotes);
-  const featuredPoll = activePolls[0] ?? null;
-  const userVoteForFeatured = featuredPoll ? userVotes[featuredPoll.id] : undefined;
 
   const quick = [
     {
@@ -1447,14 +1197,6 @@ export function HomeScreen({
         <LiveAlert />
 
         <BusWidget onOpenFull={onZditm} onOpenMap={onZditmMap} />
-
-        <FeaturedPollCard
-          pollItem={featuredPoll}
-          userVoteId={userVoteForFeatured}
-          onVote={onVote}
-          onOpenPolls={onOpenPolls}
-          totalActiveCount={activePolls.length}
-        />
 
         {/* STREFA ZAUFANEJ USŁUGI — MOBILE LIST */}
         {featuredProviders.length > 0 && (
@@ -1571,17 +1313,7 @@ export function HomeScreen({
           </div>
         </div>
 
-        {/* ROW 2: ANKIETA TYGODNIA / GŁOSOWANIE SĄSIADÓW (Full-width compact horizontal card) */}
-        <FeaturedPollCard
-          pollItem={featuredPoll}
-          userVoteId={userVoteForFeatured}
-          onVote={onVote}
-          onOpenPolls={onOpenPolls}
-          totalActiveCount={activePolls.length}
-          compact
-        />
-
-        {/* ROW 3: FULL-WIDTH SECTION — NAJNOWSZE OGŁOSZENIA SĄSIADÓW (4-5-6 compact cards in a row) */}
+        {/* ROW 2: FULL-WIDTH SECTION — NAJNOWSZE OGŁOSZENIA SĄSIADÓW (4-5-6 compact cards in a row) */}
         <section className="rounded-2xl bg-white p-5 shadow-card border border-mist-200">
           <div className="mb-4 flex items-center justify-between border-b border-mist pb-3">
             <div className="flex items-baseline gap-3">
