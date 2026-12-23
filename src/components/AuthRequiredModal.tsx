@@ -1,4 +1,4 @@
-import { ShieldAlert, Sparkles, X } from 'lucide-react';
+import { ShieldAlert, X } from 'lucide-react';
 
 interface AuthRequiredModalProps {
   isOpen: boolean;
@@ -37,16 +37,12 @@ export function AuthRequiredModal({
         </button>
 
         {/* Ikona Tarczy / Kłódki */}
-        <div className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-coral-100 text-coral-700 shadow-sm">
-          <ShieldAlert className="h-8 w-8" />
+        <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-coral-50 border border-coral-200/80 text-coral-700">
+          <ShieldAlert className="h-7 w-7" />
         </div>
 
         {/* Treść */}
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-1 rounded-full bg-sand-100 px-2.5 py-0.5 text-[11px] font-extrabold text-sand-800">
-            <Sparkles className="h-3 w-3" />
-            Społeczność mójMińsk
-          </div>
           <h3 className="font-display text-[20px] font-bold text-ink leading-tight">
             {actionTitle}
           </h3>

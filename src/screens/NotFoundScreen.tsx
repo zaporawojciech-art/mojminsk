@@ -11,7 +11,7 @@ export function NotFoundScreen({ onBackHome }: { onBackHome?: () => void }) {
         noindex
       />
 
-      <div className="w-full max-w-md rounded-4xl bg-white p-7 md:p-9 shadow-card border border-mist-200 space-y-5">
+      <div className="w-full max-w-md rounded-3xl bg-white p-7 md:p-9 border border-mist-200 space-y-5">
         <div className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-coral-100 text-coral-700 shadow-xs">
           <Compass className="h-8 w-8" aria-hidden />
         </div>

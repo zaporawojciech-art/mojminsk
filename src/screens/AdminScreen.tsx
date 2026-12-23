@@ -723,7 +723,7 @@ export function AdminScreen({
                           <span className="inline-flex items-center gap-1 rounded-lg bg-mist px-2.5 py-1 text-[11px] font-bold text-ink-600">
                             {hasCompanyLogo ? (
                               <>
-                                <Building2 className="h-3.5 w-3.5 text-indigo-600" />
+                                <Building2 className="h-3.5 w-3.5 text-ink-600" />
                                 <span>Firma z logotypem</span>
                               </>
                             ) : (
@@ -1404,9 +1404,9 @@ export function AdminScreen({
                                   aria-label="Zmień status ogłoszenia"
                                   className="h-9 rounded-xl bg-mist/60 border border-mist-300 text-[11.5px] font-bold text-ink px-2.5 cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-ink/20"
                                 >
-                                  <option value="active">🟢 Aktywne</option>
-                                  <option value="reserved">🟡 Zarezerwowane</option>
-                                  <option value="sold">⚪ Zakończone</option>
+                                  <option value="active">Aktywne</option>
+                                  <option value="reserved">Zarezerwowane</option>
+                                  <option value="sold">Zakończone</option>
                                 </select>
                               )}
 

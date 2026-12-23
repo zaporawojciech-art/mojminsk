@@ -17,7 +17,6 @@ import {
   Share2,
   ShieldCheck,
   Smile,
-  Sparkles,
   Star,
   ThumbsDown,
   ThumbsUp,
@@ -52,8 +51,8 @@ interface ServiceProviderModalProps {
 
 function renderHighlightIcon(iconName: string, className?: string) {
   switch (iconName) {
-    case 'Sparkles':
-      return <Sparkles className={className} />;
+    case 'CheckCircle2':
+      return <CheckCircle2 className={className} />;
     case 'BadgeCheck':
       return <BadgeCheck className={className} />;
     case 'Lightbulb':
@@ -69,7 +68,7 @@ function renderHighlightIcon(iconName: string, className?: string) {
     case 'FileCheck':
       return <FileCheck className={className} />;
     default:
-      return <Sparkles className={className} />;
+      return <CheckCircle2 className={className} />;
   }
 }
 
@@ -249,7 +248,7 @@ export function ServiceProviderModal({
           {/* LEFT COLUMN (Desktop 5 cols): IDENTITY, VERIFICATION PASSPORT & CONTACT */}
           <div className="md:col-span-5 lg:col-span-4 space-y-4 md:sticky md:top-6">
             {/* HERO PROFILE CARD */}
-            <div className="rounded-4xl md:rounded-3xl bg-white p-5 md:p-6 shadow-card border border-mist-200">
+            <div className="rounded-3xl bg-white p-5 md:p-6 border border-mist-200">
               {/* Verification & Category Badges */}
               <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                 {isPending ? (
@@ -474,14 +473,14 @@ export function ServiceProviderModal({
                       <div className="bg-white p-2.5 rounded-xl border border-mist-300 shadow-2xs">
                         <div className="flex items-center justify-between text-ink font-bold mb-1.5">
                           <span className="flex items-center gap-1.5 text-ink-800">
-                            <Smile className="h-3 w-3 text-indigo-700 shrink-0" />
+                            <Smile className="h-3 w-3 text-sky-700 shrink-0" />
                             Kontakt
                           </span>
                           <span className="font-extrabold text-ink text-[12.5px]">{stats.dimensions.communication.toFixed(1)}</span>
                         </div>
                         <div className="h-2 w-full overflow-hidden rounded-full bg-mist-200">
                           <div
-                            className="h-full rounded-full bg-indigo-600"
+                            className="h-full rounded-full bg-sky-600"
                             style={{ width: `${(stats.dimensions.communication / 5) * 100}%` }}
                           />
                         </div>
@@ -633,7 +632,7 @@ export function ServiceProviderModal({
                       <div className="flex items-center justify-between gap-2 p-2 rounded-xl bg-mist/50 border border-mist-200">
                         <div>
                           <p className="text-[11.5px] font-bold text-ink">Kultura i kontakt</p>
-                          <p className="text-[10px] text-indigo-700 font-semibold">{getRatingWord(communicationRating)}</p>
+                          <p className="text-[10px] text-sky-700 font-semibold">{getRatingWord(communicationRating)}</p>
                         </div>
                         <div className="flex items-center gap-0.5">
                           {[1, 2, 3, 4, 5].map((s) => (
@@ -715,7 +714,7 @@ export function ServiceProviderModal({
                               : 'bg-mist text-ink-800 border-mist-300',
                           )}
                         >
-                          👌 Raczej tak
+                          Raczej tak
                         </button>
                         <button
                           type="button"

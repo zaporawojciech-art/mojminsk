@@ -7,7 +7,6 @@ import {
   Phone,
   Plus,
   ShieldCheck,
-  Sparkles,
   Trash2,
   User as UserIcon,
   Wrench,
@@ -447,7 +446,7 @@ export function AddServiceProviderModal({
                           : 'bg-mist text-ink-700 hover:bg-mist-300',
                       )}
                     >
-                      {active ? `✓ ${tag}` : `+ ${tag}`}
+                      {tag}
                     </button>
                   );
                 })}
@@ -596,7 +595,7 @@ export function AddServiceProviderModal({
                     onClick={handleAddSamplePhoto}
                     className="flex items-center gap-1.5 rounded-xl border border-mist-300 bg-white px-3.5 py-2 text-[12px] font-bold text-ink hover:bg-mist cursor-pointer"
                   >
-                    <Sparkles className="h-3.5 w-3.5 text-amber-600" />
+                    <ImageIcon className="h-3.5 w-3.5 text-ink-600" />
                     <span>Dodaj zdjęcie poglądowe realizacji</span>
                   </button>
                 </div>

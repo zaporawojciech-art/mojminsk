@@ -10,7 +10,6 @@ import {
   Map,
   MapPin,
   Search,
-  Sparkles,
   X,
 } from 'lucide-react';
 import { cn } from '../components/ui';
@@ -536,8 +535,7 @@ export function ZditmScreen({
                   <Clock className="h-4 w-4 text-ink" />
                 </span>
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-ink-500 block flex items-center gap-1">
-                    <Sparkles className="h-3 w-3 text-coral" />
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-ink-500 block">
                     Najbliższy planowany odjazd
                   </span>
                   <span className="font-display text-[15px] sm:text-[16px] font-bold text-ink">

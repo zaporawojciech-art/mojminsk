@@ -149,7 +149,7 @@ export function AddAdModal({
 
         {isCreated ? (
           <div className="flex-1 flex flex-col justify-center items-center p-6 text-center">
-            <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-100 text-emerald-600 shadow-sm animate-bounce">
+            <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700">
               <CheckCircle2 className="h-10 w-10" />
             </div>
             <h3 className="mt-4 font-display text-[22px] font-bold text-ink">

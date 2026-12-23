@@ -22,7 +22,6 @@ import {
   MessagesSquare,
   Search,
   SlidersHorizontal,
-  Sparkles,
   Tag,
   X,
   type LucideIcon,
@@ -73,7 +72,7 @@ const CATEGORIES: CategoryItem[] = [
     id: 'all',
     label: 'Wszystkie',
     isAll: true,
-    icon: Sparkles,
+    icon: LayoutGrid,
     tone: {
       bg: 'bg-sand-100',
       text: 'text-sand-900',
@@ -109,9 +108,9 @@ const CATEGORIES: CategoryItem[] = [
     filterCategory: 'Elektronika',
     icon: Laptop,
     tone: {
-      bg: 'bg-indigo-100',
-      text: 'text-indigo-900',
-      active: 'bg-indigo-700 text-white',
+      bg: 'bg-slate-100',
+      text: 'text-slate-900',
+      active: 'bg-slate-800 text-white',
     },
   },
   {
@@ -547,7 +546,7 @@ export function AdsScreen({
           <div className="mb-2 flex items-center justify-between px-5">
             <div className="flex items-center gap-1.5">
               <span className="grid h-6 w-6 place-items-center rounded-lg bg-sand-200 text-ink">
-                <Sparkles className="h-3.5 w-3.5" />
+                <LayoutGrid className="h-3.5 w-3.5" />
               </span>
               <h2 className="font-display text-[15.5px] font-bold tracking-tight text-ink">
                 Kategorie w Mińsku

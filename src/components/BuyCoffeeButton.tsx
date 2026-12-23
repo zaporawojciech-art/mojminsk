@@ -1,4 +1,4 @@
-import { ArrowUpRight, Coffee, Heart } from 'lucide-react';
+import { ArrowUpRight, Coffee } from 'lucide-react';
 import { cn } from './ui';
 
 interface BuyCoffeeButtonProps {
@@ -18,11 +18,11 @@ export function BuyCoffeeButton({ variant = 'pill', className }: BuyCoffeeButton
         rel="noopener noreferrer"
         title="Postaw wirtualną kawę i wesprzyj rozwój mójMińsk na buycoffee.to"
         className={cn(
-          'group flex h-8 items-center gap-1.5 rounded-full border border-amber-300/80 bg-gradient-to-r from-amber-50 to-orange-50/80 px-2.5 text-[11.5px] font-bold text-amber-950 shadow-2xs hover:from-amber-100 hover:to-orange-100 active:scale-95 transition-all shrink-0 cursor-pointer',
+          'group flex h-8 items-center gap-1.5 rounded-full border border-mist-300 bg-sand-50 px-2.5 text-[11.5px] font-bold text-ink hover:bg-sand-100 active:scale-95 transition-colors shrink-0 cursor-pointer',
           className,
         )}
       >
-        <span className="grid h-4.5 w-4.5 place-items-center rounded-full bg-amber-200/80 text-amber-800 group-hover:rotate-12 transition-transform">
+        <span className="grid h-4.5 w-4.5 place-items-center rounded-full bg-sand-200/80 text-ink-700">
           <Coffee className="h-2.5 w-2.5" />
         </span>
         <span>Postaw kawę</span>
@@ -43,7 +43,7 @@ export function BuyCoffeeButton({ variant = 'pill', className }: BuyCoffeeButton
           className,
         )}
       >
-        <Coffee className="h-3.5 w-3.5 text-amber-700 group-hover:rotate-12 transition-transform shrink-0" />
+        <Coffee className="h-3.5 w-3.5 text-amber-700 shrink-0" />
         <span className="coffee-label">Postaw kawę</span>
         <ArrowUpRight className="h-3 w-3 text-amber-600/70 -ml-0.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
       </a>
@@ -55,7 +55,7 @@ export function BuyCoffeeButton({ variant = 'pill', className }: BuyCoffeeButton
     return (
       <div
         className={cn(
-          'rounded-2xl border border-amber-200/80 bg-gradient-to-r from-amber-50/90 via-orange-50/60 to-amber-50/90 p-3 md:p-3.5 shadow-card flex items-center justify-between gap-3',
+          'rounded-2xl border border-mist-200 bg-sand-50/80 p-3 md:p-3.5 flex items-center justify-between gap-3',
           className,
         )}
       >
@@ -64,15 +64,9 @@ export function BuyCoffeeButton({ variant = 'pill', className }: BuyCoffeeButton
             <Coffee className="h-5 w-5 text-amber-800" />
           </div>
           <div className="min-w-0">
-            <div className="flex items-center gap-1.5">
-              <span className="text-[12.5px] font-extrabold text-ink">Wspieraj rozwój mójMińsk</span>
-              <span className="inline-flex items-center gap-0.5 rounded-md bg-amber-200/70 px-1.5 py-0.2 text-[9.5px] font-extrabold text-amber-900 uppercase tracking-wider">
-                <Heart className="h-2.5 w-2.5 fill-amber-700 text-amber-700" />
-                Społeczność
-              </span>
-            </div>
+            <span className="text-[12.5px] font-extrabold text-ink block">Postaw kawę</span>
             <p className="text-[11.5px] text-ink-500 truncate">
-              Niezależna platforma mieszkańców Mińska Mazowieckiego bez spamu i hejtu
+              Wsparcie utrzymania i rozwoju serwisu
             </p>
           </div>
         </div>
@@ -94,7 +88,7 @@ export function BuyCoffeeButton({ variant = 'pill', className }: BuyCoffeeButton
   return (
     <div
       className={cn(
-        'flex items-center justify-between gap-3.5 rounded-3xl border border-amber-200/70 bg-gradient-to-r from-amber-50 via-white to-orange-50/50 p-4 shadow-card',
+        'flex items-center justify-between gap-3.5 rounded-2xl border border-mist-200 bg-sand-50/80 p-4',
         className,
       )}
     >

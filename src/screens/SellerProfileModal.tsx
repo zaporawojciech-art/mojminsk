@@ -57,7 +57,7 @@ export function SellerProfileModal({
 
         <div className="flex-1 overflow-y-auto overscroll-contain p-5 md:px-8 lg:px-12 md:py-8 space-y-4 md:space-y-0 md:grid md:grid-cols-12 md:gap-6 md:items-start pb-28 md:pb-8">
           {/* Hero Profile Card */}
-          <div className="md:col-span-5 rounded-4xl md:rounded-2xl bg-white p-6 text-center shadow-card md:shadow-xs border border-mist-300 md:border-mist-200">
+          <div className="md:col-span-5 rounded-3xl md:rounded-2xl bg-white p-6 text-center border border-mist-200">
             <div className="relative mx-auto h-24 w-24">
               <img
                 src={avatarUrl(avatarSeed)}

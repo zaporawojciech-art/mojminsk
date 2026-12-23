@@ -101,7 +101,7 @@ export function LegalScreen({ activeDoc, onBack, onSelectDoc }: LegalScreenProps
         </div>
 
         {/* Hero Card with Document Switcher */}
-        <div className="rounded-3xl md:rounded-4xl bg-white p-6 md:p-8 border border-mist-200 shadow-card">
+        <div className="rounded-3xl bg-white p-6 md:p-8 border border-mist-200">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-mist-100">
             <div className="space-y-2">
               <div className="inline-flex items-center gap-2 rounded-full bg-mist px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-ink-600">
@@ -164,7 +164,7 @@ export function LegalScreen({ activeDoc, onBack, onSelectDoc }: LegalScreenProps
         </div>
 
         {/* Main Document Content */}
-        <div className="rounded-3xl md:rounded-4xl bg-white p-6 md:p-10 border border-mist-200 shadow-card">
+        <div className="rounded-3xl bg-white p-6 md:p-10 border border-mist-200">
           {activeDoc === 'terms' ? <TermsContent /> : <PrivacyContent />}
         </div>
 

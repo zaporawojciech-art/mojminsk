@@ -78,7 +78,7 @@ export function ReserveAdModal({ ad, user: _user, onClose, onSuccess, isClosing 
         {isDone ? (
           <div className="flex-1 flex flex-col justify-between p-6 text-center">
             <div className="my-auto space-y-4">
-              <div className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-emerald-100 text-emerald-600 shadow-sm animate-bounce">
+              <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700">
                 <CheckCircle2 className="h-12 w-12" />
               </div>
               <h3 className="font-display text-[24px] font-bold text-ink">Rezerwacja wysłana!</h3>

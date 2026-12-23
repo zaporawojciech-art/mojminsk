@@ -3,6 +3,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import {
   ArrowLeft,
+  ArrowRight,
   ArrowRightLeft,
   Bus,
   Clock,
@@ -11,7 +12,6 @@ import {
   List,
   MapPin,
   Search,
-  Sparkles,
   X,
 } from 'lucide-react';
 import { cn } from '../components/ui';
@@ -394,8 +394,8 @@ export function ZditmMapScreen({
               ? `<span class="absolute h-10 w-10 rounded-full animate-ping opacity-35" style="background-color: ${theme.color};"></span>`
               : `<span class="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-emerald-500 border-2 border-white shadow-xs"></span>`
           }
-          <div class="relative h-9 w-9 rounded-2xl flex items-center justify-center text-white shadow-xl border-2 border-white transition-all" style="background-color: ${theme.color};">
-            <span class="text-[17px] leading-none">🚌</span>
+          <div class="relative h-9 w-9 rounded-2xl flex items-center justify-center text-white shadow-lg border-2 border-white transition-all" style="background-color: ${theme.color};">
+            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg>
             <span class="absolute -top-1.5 -right-1.5 bg-slate-900 text-white font-extrabold text-[8.5px] px-1 py-0.2 rounded-md shadow-xs">
               ${bus.lineId}
             </span>
@@ -421,7 +421,7 @@ export function ZditmMapScreen({
               Do: <b>${bus.destination}</b>
             </div>
             <div style="font-weight: 700; color: ${bus.isAtStop ? '#059669' : '#d97706'}; font-size: 11px;">
-              ${bus.isAtStop ? `🚏 Na przystanku ${bus.prevStop}` : `➔ Dojeżdża do: ${bus.nextStop}`}
+              ${bus.isAtStop ? `Na przystanku: ${bus.prevStop}` : `Dojeżdża do: ${bus.nextStop}`}
             </div>
           </div>
         `, { closeButton: false, offset: [0, -14] })
@@ -684,7 +684,7 @@ export function ZditmMapScreen({
               />
               <div className="min-w-0">
                 <p className="text-[12px] font-bold truncate flex items-center gap-1.5">
-                  <span>➔ {currentDirection.destination}</span>
+                  <span>{currentDirection.destination}</span>
                   {activeBuses.length > 1 && (
                     <span className="px-1.5 py-0.2 rounded-md bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold border border-emerald-500/30">
                       {activeBuses.length} autobusy w trasie
@@ -776,8 +776,9 @@ export function ZditmMapScreen({
             {/* SZCZEGÓŁOWE PARAMETRY PRZYSTANKU W MIŃSKU */}
             {selectedStopDetails && (
               <div className="flex flex-wrap items-center gap-1.5 py-1 text-[11px] border-b border-slate-100">
-                <span className="rounded-lg bg-slate-100 px-2 py-0.5 font-bold text-slate-700 border border-slate-200">
-                  📍 {selectedStopDetails.zone}
+                <span className="rounded-lg bg-slate-100 px-2 py-0.5 font-bold text-slate-700 border border-slate-200 inline-flex items-center gap-1">
+                  <MapPin className="h-3 w-3 text-slate-500" aria-hidden />
+                  {selectedStopDetails.zone}
                 </span>
                 {selectedStopDetails.ref && (
                   <span className="rounded-lg bg-amber-50 px-2 py-0.5 font-extrabold text-amber-800 border border-amber-200">
@@ -798,8 +799,9 @@ export function ZditmMapScreen({
                   </div>
                 )}
                 {selectedStopDetails.isTransfer && (
-                  <span className="rounded-lg bg-emerald-50 px-2 py-0.5 font-bold text-emerald-800 border border-emerald-200">
-                    🔄 Węzeł przesiadkowy
+                  <span className="rounded-lg bg-emerald-50 px-2 py-0.5 font-bold text-emerald-800 border border-emerald-200 inline-flex items-center gap-1">
+                    <ArrowRightLeft className="h-3 w-3" aria-hidden />
+                    Węzeł przesiadkowy
                   </span>
                 )}
                 <span className="rounded-lg bg-slate-50 px-2 py-0.5 font-mono text-[10px] text-slate-500 border border-slate-200">
@@ -865,7 +867,7 @@ export function ZditmMapScreen({
               className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-98 text-white font-bold text-[13px] flex items-center justify-center gap-1.5 transition-all shadow-md cursor-pointer"
             >
               <span>Zobacz pełną tablicę godzinową</span>
-              <Sparkles className="h-3.5 w-3.5 text-coral-400" />
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden />
             </button>
           </div>
         </div>

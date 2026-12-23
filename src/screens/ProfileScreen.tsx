@@ -128,11 +128,11 @@ export function ProfileScreen({
         <div className="flex-1 overflow-y-auto overscroll-contain pb-24 md:hidden">
           <section className="px-5 pt-5 text-center">
             <div className="relative mx-auto h-32 w-32">
-              <div className="absolute inset-0 rounded-[40px] bg-[conic-gradient(from_200deg,#F26659,#EBC999,#8CA9D3,#F26659)] p-1 shadow-float">
+              <div className="h-full w-full overflow-hidden rounded-3xl bg-white ring-1 ring-mist-300 shadow-2xs">
                 <img
                   src={avatarUrl(user.seed)}
-                  alt="Twój awatar AI"
-                  className="h-full w-full rounded-[36px] bg-white object-cover"
+                  alt="Twój awatar"
+                  className="h-full w-full object-cover"
                 />
               </div>
             </div>
@@ -207,7 +207,7 @@ export function ProfileScreen({
               </button>
             </div>
 
-            <div className="overflow-hidden rounded-4xl bg-white shadow-card">
+            <div className="overflow-hidden rounded-3xl bg-white border border-mist-200">
               <div className="divide-y divide-mist">
                 {conversations.slice(0, 2).map((conv) => {
                   const seed = conv.otherUser.avatarSeed || conv.otherUser.name;
@@ -304,7 +304,7 @@ export function ProfileScreen({
             <p className="mb-2 px-3 text-[11.5px] font-extrabold uppercase tracking-wider text-ink-400">
               Moja aktywność i ogłoszenia
             </p>
-            <ul className="overflow-hidden rounded-4xl bg-white shadow-card divide-y divide-mist">
+            <ul className="overflow-hidden rounded-3xl bg-white border border-mist-200 divide-y divide-mist">
               {onAddAd && (
                 <li>
                   <button
@@ -364,13 +364,13 @@ export function ProfileScreen({
           <div className="grid grid-cols-12 gap-6 items-start pb-12">
             {/* LEFT 3 COLS: Neighbor Identity Card & Privacy Info */}
             <div className="col-span-12 lg:col-span-4 xl:col-span-3 space-y-4 sticky top-2">
-              <div className="rounded-2xl bg-white p-6 shadow-card border border-mist-200 text-center">
+              <div className="rounded-2xl bg-white p-6 border border-mist-200 text-center">
                 <div className="relative mx-auto h-24 w-24">
-                  <div className="absolute inset-0 rounded-3xl bg-[conic-gradient(from_200deg,#F26659,#EBC999,#8CA9D3,#F26659)] p-1 shadow-md">
+                  <div className="h-full w-full overflow-hidden rounded-2xl bg-white ring-1 ring-mist-300">
                     <img
                       src={avatarUrl(user.seed)}
-                      alt="Twój awatar AI"
-                      className="h-full w-full rounded-[20px] bg-white object-cover"
+                      alt="Twój awatar"
+                      className="h-full w-full object-cover"
                     />
                   </div>
                 </div>
@@ -529,7 +529,7 @@ export function ProfileScreen({
                     onClick={onMyAds}
                     className="text-[12px] font-bold text-coral-700 hover:underline"
                   >
-                    Zarządzaj wszystkimi ➔
+                    Zarządzaj wszystkimi
                   </button>
                 </div>
 
@@ -606,7 +606,7 @@ export function ProfileScreen({
                     onClick={onOpenConversations}
                     className="text-[12px] font-bold text-sky-700 hover:underline"
                   >
-                    Pełna skrzynka ({conversations.length}) ➔
+                    Pełna skrzynka ({conversations.length})
                   </button>
                 </div>
 

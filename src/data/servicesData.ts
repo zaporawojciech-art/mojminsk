@@ -46,7 +46,7 @@ export const SERVICE_REVIEW_HIGHLIGHTS: ServiceReviewHighlightDef[] = [
     id: 'cleanliness',
     label: 'Wzorowy porządek po pracy',
     shortLabel: 'Czystość po pracy',
-    iconName: 'Sparkles',
+    iconName: 'CheckCircle2',
     description: 'Zabezpieczenie miejsca pracy i posprzątanie po zakończeniu robót.',
   },
   {
@@ -315,10 +315,10 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       'Pomoc drogowa',
     ],
     tone: {
-      bg: 'bg-indigo-100',
-      text: 'text-indigo-900',
-      active: 'bg-indigo-700 text-white',
-      border: 'border-indigo-300',
+      bg: 'bg-slate-100',
+      text: 'text-slate-900',
+      active: 'bg-slate-800 text-white',
+      border: 'border-slate-300',
     },
   },
 ];
@@ -989,7 +989,7 @@ export function computeProviderRatingStats(reviews: ServiceReview[]): ProviderRa
         id,
         label: def ? def.label : id,
         shortLabel: def ? def.shortLabel : id,
-        iconName: def ? def.iconName : 'Sparkles',
+        iconName: def ? def.iconName : 'CheckCircle2',
         count: c,
         percent: Math.round((c / count) * 100),
       };

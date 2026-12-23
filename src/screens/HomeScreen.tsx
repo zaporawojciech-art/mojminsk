@@ -7,6 +7,7 @@ import {
   ChevronUp,
   Droplets,
   Gauge,
+  Map as MapIcon,
   MapPin,
   Megaphone,
   Moon,
@@ -95,7 +96,7 @@ function WeatherCard({
 
   return (
     <section className="px-5">
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sky via-sky/85 to-sky-100 p-4 shadow-card">
+      <div className="relative overflow-hidden rounded-3xl bg-sky-100/80 border border-sky-200/80 p-4 shadow-2xs">
         <div className="absolute -right-12 -top-12 h-44 w-44 rounded-full bg-white/15 pointer-events-none" aria-hidden />
 
         {/* 1. COMPACT HERO: CURRENT CONDITIONS & QUICK STATUS */}
@@ -340,7 +341,7 @@ function DesktopWeatherWidget({
   const alert = weather.alerts[0];
 
   return (
-    <section className="h-full rounded-2xl bg-gradient-to-br from-sky/45 via-sky/20 to-white/90 p-4 shadow-xs border border-sky-200/80 text-ink flex flex-col justify-between gap-3">
+    <section className="h-full rounded-2xl bg-sky-50/70 p-4 border border-sky-200/80 text-ink flex flex-col justify-between gap-3">
       {/* HEADER WITH TITLE & INLINE TABS */}
       <div className="flex items-center justify-between gap-3 border-b border-ink/10 pb-2.5">
         <div className="flex items-center gap-2">
@@ -531,7 +532,7 @@ function DesktopWeatherWidget({
 
                   <div className="border-l border-slate-200/80 text-center py-0.5">
                     <div className="flex items-center justify-center gap-0.5 text-[8.5px] font-bold text-slate-500 uppercase tracking-tight">
-                      <Moon className="h-2.5 w-2.5 text-indigo-400 shrink-0" aria-hidden />
+                      <Moon className="h-2.5 w-2.5 text-sky-600 shrink-0" aria-hidden />
                       <span>Noc</span>
                     </div>
                     <span className="font-display text-[14px] font-bold text-slate-600 leading-tight block mt-0.5">
@@ -660,7 +661,7 @@ function LiveAlert() {
         <div className="flex items-center gap-2">
           <span className="inline-flex items-center gap-1.5 text-[10.5px] font-extrabold tracking-wider text-coral-700">
             <span className="relative flex h-2 w-2" aria-hidden>
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-coral opacity-75" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-coral" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-coral" />
             </span>
             ALERT MIEJSKI LIVE
@@ -775,7 +776,7 @@ function BusWidget({ onOpenFull, onOpenMap }: BusWidgetProps) {
             className="text-[11px] font-extrabold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-xl border border-emerald-300 hover:bg-emerald-100 flex items-center gap-1 cursor-pointer transition-all active:scale-95 shadow-2xs"
             title="Zobacz mapę linii i pozycję autobusu na żywo"
           >
-            <span>🗺️ Mapa na żywo</span>
+            <MapIcon className="h-3 w-3 shrink-0" aria-hidden /><span>Mapa na żywo</span>
           </button>
 
           <button
@@ -815,7 +816,7 @@ function BusWidget({ onOpenFull, onOpenMap }: BusWidgetProps) {
             Kierunek:
           </span>
           <p className="text-[12.5px] font-extrabold text-ink truncate leading-tight">
-            ➔ {currentDirection.destination}
+            <ArrowRight className="inline h-3 w-3 mr-1 text-ink-400" aria-hidden />{currentDirection.destination}
           </p>
         </div>
         <button
@@ -953,7 +954,7 @@ function DesktopZditmWidget({ onOpenFull, onOpenMap }: DesktopZditmWidgetProps) 
               className="text-[11px] font-extrabold text-emerald-850 bg-emerald-50 px-2.5 py-1 rounded-xl border border-emerald-300 hover:bg-emerald-100 flex items-center gap-1 cursor-pointer transition-all active:scale-95 shadow-2xs"
               title="Zobacz mapę linii i pozycję autobusu na żywo"
             >
-              <span>🗺️ Mapa na żywo</span>
+              <MapIcon className="h-3 w-3 shrink-0" aria-hidden /><span>Mapa na żywo</span>
             </button>
 
             <button
@@ -993,7 +994,7 @@ function DesktopZditmWidget({ onOpenFull, onOpenMap }: DesktopZditmWidgetProps) 
               Kierunek trasy:
             </span>
             <p className="text-[12px] font-extrabold text-ink truncate leading-tight">
-              ➔ {currentDirection.destination}
+              <ArrowRight className="inline h-3 w-3 mr-1 text-ink-400" aria-hidden />{currentDirection.destination}
             </p>
           </div>
           <button
@@ -1159,7 +1160,7 @@ export function HomeScreen({
                 {greeting()},
               </span>
               <span className="font-display text-[22px] font-bold text-ink leading-none">
-                {user ? `${user.name} 👋` : 'Sąsiedzie 👋'}
+                {user ? user.name : 'Sąsiedzie'}
               </span>
             </button>
           }
@@ -1250,7 +1251,7 @@ export function HomeScreen({
         <div className="flex items-center justify-between gap-4 border-b border-mist-300/70 pb-4">
           <div>
             <h1 className="font-display text-[22px] font-extrabold tracking-tight text-ink leading-tight">
-              {greeting()}, {user ? user.name : 'Sąsiedzie'} 👋
+              {greeting()}, {user ? user.name : 'Sąsiedzie'}
             </h1>
             <p className="mt-0.5 text-[12.5px] font-medium text-ink-500">
               Komunikacja miejska, ogłoszenia i sprawy mieszkańców Mińska Mazowieckiego
@@ -1265,7 +1266,7 @@ export function HomeScreen({
           <div className="flex items-center justify-between gap-4 rounded-xl border-l-4 border-coral bg-white px-4 py-2.5 shadow-card text-[12.5px]">
             <div className="flex items-center gap-3 min-w-0">
               <span className="inline-flex items-center gap-1.5 rounded-md bg-coral-100 px-2 py-0.5 text-[10.5px] font-extrabold uppercase tracking-wider text-coral-800 shrink-0">
-                <span className="h-1.5 w-1.5 rounded-full bg-coral animate-ping" />
+                <span className="h-1.5 w-1.5 rounded-full bg-coral" />
                 Alert Miejski
               </span>
               <p className="font-bold text-ink truncate">{liveAlert.title}</p>

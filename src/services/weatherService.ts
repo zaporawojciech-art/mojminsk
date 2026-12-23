@@ -258,7 +258,7 @@ export function parseAirQuality(pm25: number, pm10: number): AirQualityData {
     recommendation = 'Niekorzystne warunki. Zalecane unikanie przebywania na dworze i zamknięcie okien.';
   } else {
     label = 'Bardzo zła';
-    color = 'text-purple-800 bg-purple-50 border-purple-200';
+    color = 'text-rose-900 bg-rose-100 border-rose-300';
     recommendation = 'Smog przekracza normy alarmowe. Zostań w domu i włącz oczyszczacz powietrza.';
   }
 

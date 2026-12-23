@@ -236,7 +236,7 @@ export function InstallAppModal({
                     </div>
 
                     <div className="flex items-center justify-center gap-2 pt-1 text-center text-[12px] font-medium text-ink-400">
-                      <ArrowDown className="h-4 w-4 animate-bounce text-coral" />
+                      <ArrowDown className="h-4 w-4 text-ink-500" />
                       Przycisk udostępniania znajduje się na samym dole ekranu telefonu
                     </div>
                   </div>

@@ -17,11 +17,11 @@ import {
   Plus,
   RotateCcw,
   ShieldCheck,
-  Sparkles,
   Star,
   Trees,
   Wrench,
   Zap,
+  LayoutGrid,
   type LucideIcon,
 } from 'lucide-react';
 import { avatarUrl, type User } from '../data/mockData';
@@ -39,7 +39,7 @@ import { AppLink } from '../components/AppLink';
 import { buildServiceProviderUrl } from '../router/urlUtils';
 
 export const SERVICE_CATEGORY_ICONS: Record<ServiceCategoryId, LucideIcon> = {
-  all: Sparkles,
+  all: LayoutGrid,
   instalacje: Zap,
   remonty: Hammer,
   stolarz: Armchair,
@@ -350,7 +350,7 @@ export function ServicesScreen({
             <div className="mb-1.5 flex items-center justify-between px-4">
               <div className="flex items-center gap-1.5">
                 <span className="grid h-5 w-5 place-items-center rounded-md bg-sand-200 text-ink">
-                  <Sparkles className="h-3 w-3" />
+                  <LayoutGrid className="h-3 w-3" />
                 </span>
                 <h2 className="font-display text-[14px] font-bold tracking-tight text-ink">
                   Kategorie usług

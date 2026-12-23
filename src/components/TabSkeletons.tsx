@@ -45,7 +45,7 @@ export function HomeSkeleton() {
 
       {/* Weather Card Skeleton */}
       <div className="px-5">
-        <Bone className="h-44 w-full rounded-4xl" />
+        <Bone className="h-44 w-full rounded-3xl" />
       </div>
 
       {/* Bus Module Skeleton */}
@@ -60,7 +60,7 @@ export function HomeSkeleton() {
       {/* News / Featured Card Skeleton */}
       <div className="px-5 space-y-3">
         <Bone className="h-5 w-36 rounded-lg" />
-        <Bone className="h-52 w-full rounded-4xl" />
+        <Bone className="h-52 w-full rounded-3xl" />
       </div>
     </div>
   );
@@ -128,7 +128,7 @@ export function ProfileSkeleton() {
         {/* 2. Moja aktywność i ogłoszenia (iOS Grouped List) */}
         <div className="mx-5 mt-6 space-y-2">
           <Bone className="ml-3 h-3.5 w-48 rounded-full" />
-          <div className="overflow-hidden rounded-4xl bg-white shadow-card divide-y divide-mist">
+          <div className="overflow-hidden rounded-3xl bg-white border border-mist-200 divide-y divide-mist">
             {Array.from({ length: 4 }).map((_, i) => (
               <div key={i} className="flex items-center gap-3 px-4 py-3.5">
                 <Bone className="h-10 w-10 shrink-0 rounded-2xl" />
@@ -284,7 +284,7 @@ export function SellerProfileSkeleton() {
     <div className="flex h-full w-full flex-col overflow-hidden bg-mist" role="status" aria-label="Ładowanie wizytówki sąsiada">
       <NativeBarSkeleton />
       <div className="p-5 space-y-4 flex-1 overflow-hidden">
-        <div className="rounded-4xl bg-white p-6 text-center shadow-card border border-mist-300 flex flex-col items-center">
+        <div className="rounded-3xl bg-white p-6 text-center border border-mist-200 flex flex-col items-center">
           <Bone className="h-24 w-24 rounded-3xl" />
           <Bone className="mt-3.5 h-6 w-36 rounded-lg" />
           <Bone className="mt-1.5 h-4 w-44 rounded-full" />
