@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "test:qa": "node scripts/qa-runner.mjs"
+    "test:qa": "node scripts/qa-runner.mjs",
+    "import:usluga": "node scripts/import-google-business.mjs"
   },
   "dependencies": {
     "@types/leaflet": "^1.9.22",
