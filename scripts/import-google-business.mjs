@@ -353,7 +353,7 @@ function mapToSupabasePayload(raw, opts) {
     .update(`${businessName}|${raw.phone || ''}|${raw.formattedAddress || ''}`)
     .digest('hex')
     .slice(0, 6);
-  const providerId = raw.id || `sp_g_${slug.slice(0, 28)}_${hash}`;
+  const providerId = raw.id || `sp_g_${hash}`;
 
   const parsedAddr = raw.street
     ? { street: raw.street, city: raw.city || 'Mińsk Mazowiecki' }

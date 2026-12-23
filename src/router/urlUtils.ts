@@ -41,7 +41,7 @@ export function buildServiceProviderUrl(
 
 export function extractServiceProviderIdFromSlug(slugId?: string): string | null {
   if (!slugId) return null;
-  const match = slugId.match(/(sp_[a-zA-Z0-9_]+)$/);
+  const match = slugId.match(/(?:^|-)(sp_[a-zA-Z0-9_-]+)$/);
   if (match) return match[1];
   const parts = slugId.split('-');
   return parts[parts.length - 1] || null;
