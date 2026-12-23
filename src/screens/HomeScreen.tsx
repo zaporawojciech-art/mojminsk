@@ -12,7 +12,6 @@ import {
   MapPin,
   Megaphone,
   Moon,
-  Newspaper,
   Plus,
   RefreshCw,
   ShieldCheck,
@@ -45,7 +44,6 @@ import {
   initialPolls,
   isPollActive,
   liveAlert,
-  news,
   formatResidentLabel,
   rides as initialRides,
   type Ad,
@@ -1130,13 +1128,44 @@ function FeaturedPollCard({
   const votedOptionId = userVoteId || localVote;
 
   if (!pollItem) {
+    if (compact) {
+      return (
+        <section className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-2xl bg-white px-5 py-4 border border-mist-200 shadow-xs">
+          <div className="flex items-center gap-3.5 min-w-0">
+            <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-sand-100 to-coral-100/70 text-coral-700 ring-1 ring-sand-200/80">
+              <Vote className="h-5 w-5" aria-hidden />
+            </div>
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <h2 className="font-display text-[15px] font-extrabold tracking-tight text-ink truncate">
+                  Głosowanie sąsiadów
+                </h2>
+                <span className="shrink-0 rounded-md bg-mist px-2 py-0.5 text-[10px] font-bold text-ink-500">
+                  0 aktywnych
+                </span>
+              </div>
+              <p className="mt-0.5 text-[12px] text-ink-500">
+                Brak aktywnych ankiet — zaproponuj pytanie dla mieszkańców Mińska lub sprawdź archiwum wyników.
+              </p>
+            </div>
+          </div>
+
+          {onOpenPolls && (
+            <button
+              type="button"
+              onClick={onOpenPolls}
+              className="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-mist/70 px-4 py-2.5 text-[12px] font-bold text-ink hover:bg-ink hover:text-white transition-colors cursor-pointer group"
+            >
+              <span>Przejdź do ankiet</span>
+              <ArrowRight className="h-3.5 w-3.5 text-coral-700 group-hover:text-coral-200 transition-colors" aria-hidden />
+            </button>
+          )}
+        </section>
+      );
+    }
+
     return (
-      <section
-        className={cn(
-          'flex flex-col justify-between bg-white border border-mist-200 overflow-hidden',
-          compact ? 'h-full rounded-2xl p-4 shadow-xs' : 'mx-5 rounded-3xl p-5 shadow-card',
-        )}
-      >
+      <section className="mx-5 flex flex-col justify-between bg-white border border-mist-200 rounded-3xl p-5 shadow-card overflow-hidden">
         <div className="flex items-center justify-between gap-2 border-b border-mist-100 pb-2.5">
           <div className="flex items-center gap-2 min-w-0">
             <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-sand-100 text-coral-700">
@@ -1151,7 +1180,7 @@ function FeaturedPollCard({
           </span>
         </div>
 
-        <div className="flex flex-1 flex-col items-center justify-center py-7 text-center">
+        <div className="flex flex-1 flex-col items-center justify-center py-6 text-center">
           <div className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-sand-100 to-coral-100/70 text-coral-700 ring-1 ring-sand-200/80">
             <Vote className="h-5 w-5" aria-hidden />
           </div>
@@ -1226,7 +1255,7 @@ function FeaturedPollCard({
           {pollItem.title}
         </h3>
 
-        <div className={cn('mt-3', compact ? 'space-y-1.5' : 'space-y-2')}>
+        <div className={cn('mt-3', compact ? 'grid grid-cols-1 sm:grid-cols-2 gap-2' : 'space-y-2')}>
           {pollItem.options.map((o) => {
             const isMyChoice = votedOptionId === o.id;
             const optVotes = o.votes + (!userVoteId && localVote === o.id ? 1 : 0);
@@ -1419,30 +1448,6 @@ export function HomeScreen({
 
         <BusWidget onOpenFull={onZditm} onOpenMap={onZditmMap} />
 
-        {news.length > 0 && (
-          <section>
-            <SectionHeader title="Co słychać w Mińsku" action="Wszystkie" />
-            <div className="flex gap-3 overflow-x-auto px-5 pb-1 no-scrollbar">
-              {news.map((n) => (
-                <article key={n.id} className="w-[250px] shrink-0 overflow-hidden rounded-3xl bg-white shadow-card">
-                  <div className="relative">
-                    <Img src={n.image} alt="" className="h-32 w-full" />
-                    <span className="absolute left-3 top-3 rounded-full bg-white px-2.5 py-1 text-[10.5px] font-bold">
-                      {n.tag}
-                    </span>
-                  </div>
-                  <div className="p-3.5">
-                    <p className="line-clamp-2 text-[14px] font-bold leading-snug">{n.title}</p>
-                    <p className="mt-2 text-[11px] font-medium text-ink-400">
-                      {n.source} · {n.time}
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-        )}
-
         <FeaturedPollCard
           pollItem={featuredPoll}
           userVoteId={userVoteForFeatured}
@@ -1517,7 +1522,7 @@ export function HomeScreen({
               {greeting()}, {user ? user.name : 'Sąsiedzie'} 👋
             </h1>
             <p className="mt-0.5 text-[12.5px] font-medium text-ink-500">
-              Aktualne wiadomości, komunikacja miejska i sprawy mieszkańców Mińska Mazowieckiego
+              Komunikacja miejska, ogłoszenia i sprawy mieszkańców Mińska Mazowieckiego
             </p>
           </div>
 
@@ -1566,81 +1571,15 @@ export function HomeScreen({
           </div>
         </div>
 
-        {/* ROW 2: 2 EQUAL-HEIGHT CARDS (1. News Feed List | 2. Poll of the Week) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          {/* 1. CO SŁYCHAĆ W MIŃSKU (7 cols): Compact Row List with 56x56 Thumbnails */}
-          <section className="lg:col-span-7 flex flex-col justify-between rounded-2xl bg-white p-4 shadow-xs border border-mist-200">
-            <div className="flex flex-1 flex-col">
-              <div className="flex items-center justify-between gap-2 border-b border-mist-100 pb-2.5">
-                <div className="flex items-baseline gap-2">
-                  <h2 className="font-display text-[15px] font-extrabold tracking-tight text-ink">
-                    Co słychać w Mińsku
-                  </h2>
-                  <span className="text-[11px] font-medium text-ink-400">
-                    Lokalny puls miasta
-                  </span>
-                </div>
-                <span className="rounded-md bg-mist px-2 py-0.5 text-[10px] font-bold text-ink-500">
-                  Dzisiaj
-                </span>
-              </div>
-
-              {news.length === 0 ? (
-                <div className="flex flex-1 flex-col items-center justify-center py-8 text-center text-ink-400">
-                  <div className="grid h-12 w-12 place-items-center rounded-2xl bg-mist/70 text-ink-400">
-                    <Newspaper className="h-5 w-5" />
-                  </div>
-                  <p className="mt-3 font-display text-[14.5px] font-bold text-ink">Brak nowych wiadomości</p>
-                  <p className="mt-1 max-w-[300px] text-[11.5px] leading-relaxed text-ink-500">
-                    Najświeższe artykuły z lokalnych portali pojawią się wkrótce.
-                  </p>
-                </div>
-              ) : (
-                <div className="divide-y divide-mist-100">
-                  {news.map((n) => (
-                    <article
-                      key={n.id}
-                      className="group flex items-center gap-3 py-2.5 first:pt-3 last:pb-1 cursor-pointer"
-                    >
-                      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-mist border border-mist-200/60">
-                        <Img
-                          src={n.image}
-                          alt={n.title}
-                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                        />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-1.5 text-[10.5px]">
-                          <span className="rounded bg-mist px-1.5 py-0.2 font-bold text-ink-600">
-                            {n.tag}
-                          </span>
-                          <span className="text-ink-400 font-medium truncate">
-                            {n.source} · {n.time}
-                          </span>
-                        </div>
-                        <h3 className="mt-0.5 line-clamp-1 font-display text-[13px] font-bold text-ink group-hover:text-coral-700 transition-colors">
-                          {n.title}
-                        </h3>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              )}
-            </div>
-          </section>
-
-          {/* 2. ANKIETA TYGODNIA (5 cols): Equal Height Right Card */}
-          <div className="lg:col-span-5 h-full">
-            <FeaturedPollCard
-              pollItem={featuredPoll}
-              userVoteId={userVoteForFeatured}
-              onVote={onVote}
-              onOpenPolls={onOpenPolls}
-              totalActiveCount={activePolls.length}
-              compact
-            />
-          </div>
-        </div>
+        {/* ROW 2: ANKIETA TYGODNIA / GŁOSOWANIE SĄSIADÓW (Full-width compact horizontal card) */}
+        <FeaturedPollCard
+          pollItem={featuredPoll}
+          userVoteId={userVoteForFeatured}
+          onVote={onVote}
+          onOpenPolls={onOpenPolls}
+          totalActiveCount={activePolls.length}
+          compact
+        />
 
         {/* ROW 3: FULL-WIDTH SECTION — NAJNOWSZE OGŁOSZENIA SĄSIADÓW (4-5-6 compact cards in a row) */}
         <section className="rounded-2xl bg-white p-5 shadow-card border border-mist-200">

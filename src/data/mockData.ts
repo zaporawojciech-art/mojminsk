@@ -937,15 +937,6 @@ export const liveAlert: {
   time: string;
 } | null = null;
 
-export const news: {
-  id: string;
-  source: string;
-  time: string;
-  tag: string;
-  title: string;
-  image: string;
-}[] = [];
-
 export interface PollOption {
   id: string;
   name: string;
