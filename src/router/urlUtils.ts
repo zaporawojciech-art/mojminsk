@@ -22,7 +22,6 @@ export const TAB_PATHS: Record<TabId, string> = {
   ads: '/ogloszenia',
   services: '/uslugi',
   rides: '/przejazdy',
-  talks: '/rozmowy',
 };
 
 export function buildAdUrl(ad: Pick<Ad, 'id' | 'title' | 'street'>): string {

@@ -1,16 +1,15 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Car, House, Megaphone, MessagesSquare, Wrench } from 'lucide-react';
+import { Car, House, Megaphone, Wrench } from 'lucide-react';
 import { TAB_PATHS } from '../router/urlUtils';
 import { cn } from './ui';
 
-export type TabId = 'home' | 'ads' | 'services' | 'rides' | 'talks';
+export type TabId = 'home' | 'ads' | 'services' | 'rides';
 
 const items: { id: TabId; label: string; href: string; icon: typeof House }[] = [
   { id: 'home', label: 'Start', href: TAB_PATHS.home, icon: House },
   { id: 'ads', label: 'Ogłoszenia', href: TAB_PATHS.ads, icon: Megaphone },
   { id: 'services', label: 'Usługi', href: TAB_PATHS.services, icon: Wrench },
   { id: 'rides', label: 'Przejazdy', href: TAB_PATHS.rides, icon: Car },
-  { id: 'talks', label: 'Rozmowy', href: TAB_PATHS.talks, icon: MessagesSquare },
 ];
 
 const NAV_EASING = 'cubic-bezier(0.22, 1, 0.36, 1)';
@@ -30,7 +29,7 @@ export function BottomNav({ tab, onChange }: { tab: TabId; onChange: (t: TabId) 
     ready: boolean;
   }>({
     innerWidth: 340,
-    labelWidths: [34, 72, 44, 64, 60],
+    labelWidths: [34, 72, 44, 64],
     ready: false,
   });
 

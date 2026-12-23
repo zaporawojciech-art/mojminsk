@@ -93,13 +93,6 @@ export function Footer({
               Ankiety
             </button>
             <a
-              href={TAB_PATHS.talks}
-              onClick={(e) => handleNavClick('talks', e)}
-              className="hover:text-coral-600 transition-colors"
-            >
-              Rozmowy
-            </a>
-            <a
               href="mailto:kontakt@mojminsk.app"
               className="hover:text-coral-600 transition-colors"
             >

@@ -4,10 +4,8 @@ Allow: /ogloszenia
 Allow: /ogloszenia/kategoria/
 Allow: /ogloszenia/ulica/
 Allow: /przejazdy
-Allow: /rozmowy
 Allow: /zditm
 Allow: /ankiety
-Allow: /partnerzy/
 
 # Blokada ścieżek prywatnych, sesyjnych i formularzy edycji
 Disallow: /profil

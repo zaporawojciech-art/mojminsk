@@ -8,7 +8,6 @@ import {
   ModalFormSkeleton,
   MyAdsSkeleton,
   OverlaySkeleton,
-  PartnerSkeleton,
   ProfileSkeleton,
   SellerProfileSkeleton,
   ZditmSkeleton,
@@ -33,7 +32,6 @@ import { HomeScreen } from './screens/HomeScreen';
 import { AdsScreen } from './screens/AdsScreen';
 import { ServicesScreen } from './screens/ServicesScreen';
 import { RidesScreen } from './screens/RidesScreen';
-import { TalksScreen } from './screens/TalksScreen';
 import { NotFoundScreen } from './screens/NotFoundScreen';
 import {
   INITIAL_SERVICE_PROVIDERS,
@@ -104,7 +102,6 @@ import {
 
 // Asynchronicznie ładowane widoki podstron i modali (Lazy Modals)
 const ProfileScreen = lazy(() => import('./screens/ProfileScreen').then((m) => ({ default: m.ProfileScreen })));
-const PartnerScreen = lazy(() => import('./screens/PartnerScreen').then((m) => ({ default: m.PartnerScreen })));
 const ZditmScreen = lazy(() => import('./screens/ZditmScreen').then((m) => ({ default: m.ZditmScreen })));
 const AddAdModal = lazy(() => import('./screens/AddAdModal').then((m) => ({ default: m.AddAdModal })));
 const AddRideModal = lazy(() => import('./screens/AddRideModal').then((m) => ({ default: m.AddRideModal })));
@@ -273,17 +270,14 @@ export default function App() {
     ads: true,
     services: false,
     rides: false,
-    talks: false,
   });
   const scrollPositions = useRef<Record<TabId, number>>({
     home: 0,
     ads: 0,
     services: 0,
     rides: 0,
-    talks: 0,
   });
   const [overlay, setOverlay] = useState<Overlay>(null);
-  const [partnerOpen, setPartnerOpen] = useState(false);
   const [selectedZditmLine, setSelectedZditmLine] = useState<LineId>('M2');
   const [selectedZditmStop, setSelectedZditmStop] = useState<string | undefined>(undefined);
   const [zditmSource, setZditmSource] = useState<'map' | null>(null);
@@ -512,7 +506,6 @@ export default function App() {
 
   const isChildScreenActive = Boolean(
     overlay ||
-      partnerOpen ||
       selectedAd ||
       selectedProvider ||
       addProviderOpen ||
@@ -660,16 +653,6 @@ export default function App() {
       }),
     [closeWithAnimation],
   );
-  const closePartner = useCallback(
-    () =>
-      closeWithAnimation('partner', () => {
-        setPartnerOpen(false);
-        if (window.location.pathname.startsWith('/partnerzy')) {
-          navigateTo(TAB_PATHS[tab], { replace: true });
-        }
-      }),
-    [closeWithAnimation, tab],
-  );
   const closeOverlay = useCallback(
     () =>
       closeWithAnimation('overlay', () => {
@@ -733,7 +716,6 @@ export default function App() {
       ) {
         setOverlay(null);
       }
-      setPartnerOpen(false);
       setPollsModalOpen(false);
       if (cleanPath !== '/moje-ogloszenia') {
         setMyAdsOpen(false);
@@ -906,13 +888,6 @@ export default function App() {
         return;
       }
 
-      if (cleanPath === '/rozmowy' || cleanPath.startsWith('/rozmowy/tag/')) {
-        setSelectedAd(null);
-        setVisitedTabs((prev) => ({ ...prev, talks: true }));
-        setTab('talks');
-        return;
-      }
-
       // 3a. Mapa linii ZDiTM (/zditm/mapa, /zditm/mapa/m2, /zditm/mapa/m2/plac-dworcowy)
       if (cleanPath === '/zditm/mapa' || cleanPath.startsWith('/zditm/mapa/')) {
         const parts = cleanPath.split('/').filter(Boolean); // ['zditm', 'mapa', 'm2', 'plac-dworcowy']
@@ -963,14 +938,9 @@ export default function App() {
         return;
       }
 
-      // 4. Ankiety, Partner, Profil, Moje Ogłoszenia, Wiadomości, Profil Sąsiada
+      // 4. Ankiety, Profil, Moje Ogłoszenia, Wiadomości, Profil Sąsiada
       if (cleanPath === '/ankiety') {
         setPollsModalOpen(true);
-        return;
-      }
-
-      if (cleanPath === '/partnerzy' || cleanPath.startsWith('/partnerzy/')) {
-        setPartnerOpen(true);
         return;
       }
 
@@ -1082,7 +1052,6 @@ export default function App() {
     { active: filtersModalOpen, close: closeFiltersModal },
     { active: conversationsOpen, close: closeConversations },
     { active: myAdsOpen, close: closeMyAds },
-    { active: partnerOpen, close: closePartner },
     { active: pollsModalOpen, close: closePollsModal },
     { active: !!overlay, close: closeOverlay },
   ];
@@ -1532,15 +1501,6 @@ export default function App() {
       };
     }
 
-    if (partnerOpen) {
-      return {
-        title: 'Grupa ADK — Partner Tygodnia mójMińsk | Okna, Drzwi, Pergole Mińsk Mazowiecki',
-        description:
-          'Skorzystaj z rabatu −10% oraz darmowego pomiaru laserowego z kodem ADK-MINSK w salonie Grupy ADK przy ul. Siennickiej 47 w Mińsku Mazowieckim.',
-        canonicalPath: '/partnerzy/grupa-adk',
-      };
-    }
-
     if (pollsModalOpen) {
       return {
         title: 'Ankiety i plebiscyty miejskie — Mińsk Mazowiecki',
@@ -1599,19 +1559,10 @@ export default function App() {
       };
     }
 
-    if (tab === 'talks') {
-      return {
-        title: 'Strefa Rozmów — Forum mieszkańców Mińska Mazowieckiego',
-        description:
-          'Lokalne dyskusje mieszkańców Mińska Mazowieckiego podpisane imieniem i ulicą. Sprawdź co dzieje się na Twoim osiedlu bez spamu i trolli.',
-        canonicalPath: '/rozmowy',
-      };
-    }
-
     return {
       title: 'mójMińsk — aplikacja mieszkańców Mińska Mazowieckiego',
       description:
-        'Hiperlokalna platforma sąsiedzka dla mieszkańców Mińska Mazowieckiego i Gminy Mińsk Mazowiecki: ogłoszenia lokalne, rozkład ZDiTM M2/M3/M4, pogoda GIOŚ, przejazdy i rozmowy.',
+        'Hiperlokalna platforma sąsiedzka dla mieszkańców Mińska Mazowieckiego i Gminy Mińsk Mazowiecki: ogłoszenia lokalne, rozkład ZDiTM M2/M3/M4, pogoda GIOŚ i przejazdy.',
       canonicalPath: '/',
       jsonLd: {
         '@context': 'https://schema.org',
@@ -1634,7 +1585,6 @@ export default function App() {
       void import('./screens/AdDetailModal');
       void import('./screens/MyAdsModal');
       void import('./screens/ZditmScreen');
-      void import('./screens/PartnerScreen');
       void import('./screens/AddAdModal');
       void import('./screens/AddRideModal');
       void import('./screens/EditAdModal');
@@ -1675,7 +1625,6 @@ export default function App() {
               setOverlay(null);
               setLegalView(null);
               setAdminViewOpen(false);
-              setPartnerOpen(false);
               setSelectedAd(null);
               setSelectedProvider(null);
               setAddProviderOpen(false);
@@ -1832,10 +1781,6 @@ export default function App() {
                   user={user}
                   onTab={handleTabChange}
                   onProfile={handleOpenProfileOrAuth}
-                  onPartner={() => {
-                    setPartnerOpen(true);
-                    navigateTo('/partnerzy/grupa-adk');
-                  }}
                   onZditm={(line, stopName) => {
                     const nextLine = line ?? 'M2';
                     setSelectedZditmLine(nextLine);
@@ -1989,26 +1934,6 @@ export default function App() {
                   />
                 </div>
               )}
-
-              {visitedTabs.talks && (
-                <div className={tab === 'talks' ? 'min-h-full' : 'hidden'}>
-                  <TalksScreen
-                    user={user}
-                    onProfile={handleOpenProfileOrAuth}
-                    onNeighborClick={(name, street) => {
-                      setSellerProfile({ name, street });
-                      navigateTo(buildNeighborUrl(name, street));
-                    }}
-                    onAuthRequired={(title, desc) =>
-                      setAuthModal({
-                        isOpen: true,
-                        actionTitle: title,
-                        actionDesc: desc,
-                      })
-                    }
-                  />
-                </div>
-              )}
             </div>
           )}
 
@@ -2077,10 +2002,6 @@ export default function App() {
               onLogout={() => {
                 handleUpdateUser(null);
                 closeOverlay();
-              }}
-              onPartner={() => {
-                setPartnerOpen(true);
-                navigateTo('/partnerzy/grupa-adk');
               }}
               onAddAd={() =>
                 requireAuth(
@@ -2270,20 +2191,6 @@ export default function App() {
         )}
 
         {/* LEVEL 2 (z-[52]): Views opened from Tabs OR nested inside Level 1 (e.g. from Profile / ZDiTM) */}
-        {partnerOpen && (
-          <AsyncViewBoundary
-            viewKey="overlay-partner"
-            level={2}
-            isClosing={!!exitingScreens['partner']}
-            skeleton={<PartnerSkeleton />}
-          >
-            <PartnerScreen
-              onBack={closePartner}
-              isClosing={!!exitingScreens['partner']}
-            />
-          </AsyncViewBoundary>
-        )}
-
         {user && myAdsOpen && (
           <AsyncViewBoundary
             viewKey="modal-my-ads"

@@ -1,4 +1,4 @@
-import { ArrowLeft, Bus, Compass, House, Megaphone, Car, MessagesSquare } from 'lucide-react';
+import { ArrowLeft, Bus, Compass, House, Megaphone, Car } from 'lucide-react';
 import { AppLink } from '../components/AppLink';
 import { SeoHead } from '../components/SeoHead';
 
@@ -91,13 +91,6 @@ export function NotFoundScreen({ onBackHome }: { onBackHome?: () => void }) {
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Wróć na stronę główną</span>
-          </AppLink>
-          <AppLink
-            to="/rozmowy"
-            className="flex h-12 items-center justify-center gap-2 rounded-2xl bg-sand px-4 text-[13px] font-bold text-ink hover:bg-sand-200 transition-colors"
-          >
-            <MessagesSquare className="h-4 w-4" />
-            <span>Rozmowy</span>
           </AppLink>
         </div>
       </div>

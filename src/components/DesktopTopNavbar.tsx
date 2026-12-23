@@ -5,7 +5,6 @@ import {
   LogOut,
   Megaphone,
   MessageCircle,
-  MessagesSquare,
   Vote,
   Wrench,
 } from 'lucide-react';
@@ -146,31 +145,6 @@ export function DesktopTopNavbar({
             >
               <Vote className="h-3.5 w-3.5 text-coral-700 shrink-0" />
               <span>Ankiety</span>
-            </a>
-
-            <div className="hidden min-[1820px]:block mx-1 h-4 w-px bg-mist-300 shrink-0" />
-
-            {/* Rozmowy (na samym końcu nawigacji) */}
-            <a
-              href={TAB_PATHS.talks}
-              aria-current={!hasActiveSubpage && currentTab === 'talks' ? 'page' : undefined}
-              onClick={(e) => {
-                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                e.preventDefault();
-                handleNavClick('talks');
-              }}
-              className={cn(
-                'flex items-center gap-1.5 rounded-lg px-2 xl:px-2.5 py-1.5 text-[12px] xl:text-[12.5px] font-bold transition-all whitespace-nowrap cursor-pointer',
-                !hasActiveSubpage && currentTab === 'talks'
-                  ? 'bg-ink text-white shadow-xs'
-                  : 'text-ink-600 hover:bg-mist hover:text-ink',
-              )}
-            >
-              <MessagesSquare
-                className="h-3.5 w-3.5 shrink-0"
-                strokeWidth={!hasActiveSubpage && currentTab === 'talks' ? 2.4 : 2}
-              />
-              <span>Rozmowy</span>
             </a>
           </nav>
         </div>

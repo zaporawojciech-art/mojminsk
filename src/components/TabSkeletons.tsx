@@ -113,33 +113,6 @@ export function RidesSkeleton() {
   );
 }
 
-export function TalksSkeleton() {
-  return (
-    <div className="space-y-4 pb-36" role="status" aria-label="Ładowanie Strefy Rozmów">
-      <HeaderSkeleton />
-
-      {/* Composer Box Skeleton */}
-      <div className="px-5">
-        <Bone className="h-32 w-full rounded-4xl" />
-      </div>
-
-      {/* Hashtag Chips Skeleton */}
-      <div className="flex gap-2 overflow-hidden px-5">
-        {Array.from({ length: 4 }).map((_, i) => (
-          <Bone key={i} className="h-8 w-24 shrink-0 rounded-full" />
-        ))}
-      </div>
-
-      {/* Feed Posts Skeleton */}
-      <div className="px-5 space-y-3">
-        {Array.from({ length: 3 }).map((_, i) => (
-          <Bone key={i} className="h-36 w-full rounded-4xl" />
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export function TabSkeleton({ tab }: { tab: TabId }) {
   switch (tab) {
     case 'home':
@@ -148,8 +121,8 @@ export function TabSkeleton({ tab }: { tab: TabId }) {
       return <AdsSkeleton />;
     case 'rides':
       return <RidesSkeleton />;
-    case 'talks':
-      return <TalksSkeleton />;
+    case 'services':
+      return <AdsSkeleton />;
   }
 }
 
@@ -276,27 +249,6 @@ export function ZditmSkeleton() {
         </div>
         <Bone className="h-40 w-full rounded-3xl" />
         <Bone className="h-56 w-full rounded-3xl" />
-      </div>
-    </div>
-  );
-}
-
-/** Skeleton widoku „Strefa Partnera” (PartnerScreen — ciemne tło bg-ink) */
-export function PartnerSkeleton() {
-  return (
-    <div className="flex h-full w-full flex-col overflow-hidden bg-[#0e243f]" role="status" aria-label="Ładowanie Strefy Partnera">
-      <div className="p-5 pt-[max(env(safe-area-inset-top),16px)] space-y-5">
-        <Bone className="h-11 w-11 rounded-full opacity-25" />
-        <div className="pt-16 space-y-2.5">
-          <Bone className="h-3.5 w-28 rounded-full opacity-25" />
-          <Bone className="h-10 w-56 rounded-xl opacity-25" />
-          <Bone className="h-4 w-44 rounded-full opacity-25" />
-        </div>
-        <Bone className="h-40 w-full rounded-4xl opacity-30" />
-        <div className="grid grid-cols-2 gap-3 pt-2">
-          <Bone className="h-48 rounded-3xl opacity-20" />
-          <Bone className="h-48 rounded-3xl opacity-20" />
-        </div>
       </div>
     </div>
   );

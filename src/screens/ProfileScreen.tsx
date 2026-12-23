@@ -12,12 +12,10 @@ import {
   MessageCircle,
   Plus,
   ShieldCheck,
-  Sparkles,
   Vote,
 } from 'lucide-react';
 import {
   avatarUrl,
-  partner,
   type Ad,
   type AdConversation,
   type User,
@@ -34,7 +32,6 @@ interface ProfileScreenProps {
   user: User;
   onBack: () => void;
   onUpdate: (u: User) => void;
-  onPartner: () => void;
   onAddAd?: () => void;
   onMyAds?: () => void;
   myAdsCount?: number;
@@ -58,7 +55,6 @@ export function ProfileScreen({
   user,
   onBack,
   onUpdate,
-  onPartner,
   onAddAd,
   onMyAds,
   myAdsCount = 1,
@@ -746,28 +742,11 @@ export function ProfileScreen({
                 </div>
               </div>
 
-              {/* Partner & Wsparcie BLIK */}
+              {/* Wsparcie BLIK */}
               <div className="rounded-2xl bg-white p-5 shadow-card border border-mist-200 space-y-3">
                 <h3 className="font-display text-[15px] font-extrabold text-ink">
-                  Społeczność i partnerzy Mińska
+                  Wsparcie społeczności Mińska
                 </h3>
-
-                <button
-                  type="button"
-                  onClick={onPartner}
-                  className="flex w-full items-center justify-between rounded-xl bg-mist/50 p-3 text-left hover:bg-mist transition-colors"
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="grid h-9 w-9 place-items-center rounded-lg bg-[#4abbc3]/25 text-[#0e243f]">
-                      <Sparkles className="h-4 w-4 text-[#0e243f]" />
-                    </span>
-                    <div>
-                      <p className="text-[13px] font-bold text-ink">Partner Tygodnia: {partner.shortName}</p>
-                      <p className="text-[11px] text-ink-500">{partner.address} · rabat {partner.discount}</p>
-                    </div>
-                  </div>
-                  <ChevronRight className="h-4 w-4 text-ink-400" />
-                </button>
 
                 <div className="rounded-xl bg-sand-100/70 p-3.5 border border-sand-200">
                   <div className="flex items-center justify-between">

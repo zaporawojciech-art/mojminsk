@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   ArrowRight,
   ArrowRightLeft,
@@ -9,10 +9,8 @@ import {
   ChevronUp,
   Droplets,
   Gauge,
-  Heart,
   MapPin,
   Megaphone,
-  MessageCircle,
   Moon,
   Newspaper,
   Plus,
@@ -39,7 +37,6 @@ import {
   avatarUrl,
   busLines,
   getAdAuthorSeed,
-  getPostAuthorSeed,
   getRideDriverSeed,
   getCurrentTimetableDay,
   getNextScheduledBus,
@@ -49,19 +46,15 @@ import {
   isPollActive,
   liveAlert,
   news,
-  partner,
-  resolveStreetName,
   formatResidentLabel,
   rides as initialRides,
   type Ad,
   type LineId,
   type PollItem,
-  type Post,
   type Ride,
   type User,
 } from '../data/mockData';
 import { formatRideDate } from '../utils/rideDateUtils';
-import { fetchPostsFromSupabase } from '../lib/supabase';
 import { Card, Img, SectionHeader, StandardTopBar, cn, zl } from '../components/ui';
 import { BuyCoffeeButton } from '../components/BuyCoffeeButton';
 import { AppLink } from '../components/AppLink';
@@ -1138,27 +1131,53 @@ function FeaturedPollCard({
 
   if (!pollItem) {
     return (
-      <div className={cn('rounded-4xl bg-sand-100 p-5 shadow-card border border-sand-200', !compact && 'mx-5')}>
-        <div className="flex items-center justify-between">
-          <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-bold text-sand-700">
-            <Vote className="h-3.5 w-3.5" aria-hidden />
-            Głosowanie sąsiadów
+      <section
+        className={cn(
+          'flex flex-col justify-between bg-white border border-mist-200 overflow-hidden',
+          compact ? 'h-full rounded-2xl p-4 shadow-xs' : 'mx-5 rounded-3xl p-5 shadow-card',
+        )}
+      >
+        <div className="flex items-center justify-between gap-2 border-b border-mist-100 pb-2.5">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-sand-100 text-coral-700">
+              <Vote className="h-3.5 w-3.5" aria-hidden />
+            </span>
+            <h2 className="font-display text-[15px] font-extrabold tracking-tight text-ink truncate">
+              Głosowanie sąsiadów
+            </h2>
+          </div>
+          <span className="shrink-0 rounded-md bg-mist px-2 py-0.5 text-[10px] font-bold text-ink-500">
+            0 aktywnych
           </span>
         </div>
-        <h3 className="mt-2.5 font-display text-[17px] font-bold leading-snug">
-          Brak aktywnych ankiet
-        </h3>
+
+        <div className="flex flex-1 flex-col items-center justify-center py-7 text-center">
+          <div className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-sand-100 to-coral-100/70 text-coral-700 ring-1 ring-sand-200/80">
+            <Vote className="h-5 w-5" aria-hidden />
+          </div>
+          <p className="mt-3 font-display text-[14.5px] font-bold text-ink">
+            Brak aktywnych ankiet
+          </p>
+          <p className="mt-1 max-w-[260px] text-[11.5px] leading-relaxed text-ink-500">
+            Zaproponuj pytanie dla mieszkańców Mińska lub sprawdź wyniki zakończonych głosowań.
+          </p>
+        </div>
+
         {onOpenPolls && (
           <button
             type="button"
             onClick={onOpenPolls}
-            className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-white px-3.5 py-2.5 text-[12.5px] font-bold text-ink shadow-xs"
+            className="flex w-full items-center justify-between rounded-xl bg-mist/60 px-3.5 py-2.5 text-left hover:bg-ink hover:text-white transition-colors cursor-pointer group"
           >
-            <span>Przejdź do ankiet</span>
-            <ArrowRight className="h-3.5 w-3.5 text-coral-700" />
+            <span className="text-[12px] font-bold text-ink group-hover:text-white transition-colors">
+              Przejdź do ankiet
+            </span>
+            <span className="flex items-center gap-1 text-[11.5px] font-bold text-coral-700 group-hover:text-coral-200 transition-colors">
+              Archiwum i wyniki <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+            </span>
           </button>
         )}
-      </div>
+      </section>
     );
   }
 
@@ -1173,33 +1192,41 @@ function FeaturedPollCard({
   };
 
   return (
-    <div
+    <section
       className={cn(
-        'bg-sand-100 border border-sand-200 flex flex-col justify-between',
-        compact ? 'h-full rounded-2xl p-4 shadow-xs' : 'mx-5 rounded-4xl p-5 shadow-card',
+        'flex flex-col justify-between bg-white border border-mist-200 overflow-hidden',
+        compact ? 'h-full rounded-2xl p-4 shadow-xs' : 'mx-5 rounded-3xl p-5 shadow-card',
       )}
     >
       <div>
-        <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-0.5 text-[10.5px] font-bold text-sand-700 shadow-xs">
-            <Sparkles className="h-3 w-3 text-amber-500" aria-hidden />
-            {pollItem.isOfficial ? 'Ankieta tygodnia' : 'Głosowanie sąsiadów'}
-          </span>
-          <span className="text-[11px] font-semibold text-ink-500">
+        <div className="flex items-center justify-between gap-2 border-b border-mist-100 pb-2.5">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-sand-100 text-coral-700">
+              {pollItem.isOfficial ? (
+                <Sparkles className="h-3.5 w-3.5 text-amber-600" aria-hidden />
+              ) : (
+                <Vote className="h-3.5 w-3.5" aria-hidden />
+              )}
+            </span>
+            <h2 className="font-display text-[15px] font-extrabold tracking-tight text-ink truncate">
+              {pollItem.isOfficial ? 'Ankieta tygodnia' : 'Głosowanie sąsiadów'}
+            </h2>
+          </div>
+          <span className="shrink-0 rounded-md bg-sand-100 px-2 py-0.5 text-[10px] font-bold text-ink-600">
             {totalVotes} głosów · {timeLeft}
           </span>
         </div>
 
         <h3
           className={cn(
-            'mt-2 font-display font-bold leading-snug text-ink',
-            compact ? 'text-[15px]' : 'text-[20px]',
+            'mt-3 font-display font-bold leading-snug text-ink',
+            compact ? 'text-[15px]' : 'text-[18px]',
           )}
         >
           {pollItem.title}
         </h3>
 
-        <div className={cn('mt-2.5', compact ? 'space-y-1.5' : 'space-y-2')}>
+        <div className={cn('mt-3', compact ? 'space-y-1.5' : 'space-y-2')}>
           {pollItem.options.map((o) => {
             const isMyChoice = votedOptionId === o.id;
             const optVotes = o.votes + (!userVoteId && localVote === o.id ? 1 : 0);
@@ -1208,20 +1235,24 @@ function FeaturedPollCard({
             return (
               <button
                 key={o.id}
+                type="button"
                 disabled={isVoted}
                 onClick={() => handleVote(o.id)}
                 className={cn(
-                  'relative w-full overflow-hidden rounded-xl bg-white text-left transition-all cursor-pointer',
-                  compact ? 'px-3 py-1.5' : 'px-4 py-3',
-                  !isVoted && 'active:scale-[.99] hover:bg-white/90',
-                  isMyChoice && 'ring-1.5 ring-ink shadow-xs',
+                  'relative w-full overflow-hidden rounded-xl border text-left transition-all cursor-pointer',
+                  compact ? 'px-3 py-2' : 'px-3.5 py-2.5',
+                  !isVoted
+                    ? 'border-mist-200 bg-mist/40 hover:border-coral-300 hover:bg-sand-100/60 active:scale-[.99]'
+                    : isMyChoice
+                      ? 'border-ink bg-white shadow-2xs'
+                      : 'border-mist-200 bg-mist/30',
                 )}
               >
                 {isVoted && (
                   <span
                     className={cn(
                       'absolute inset-y-0 left-0 transition-[width] duration-700 ease-out pointer-events-none',
-                      isMyChoice ? 'bg-coral-200/90' : 'bg-sand-200/70',
+                      isMyChoice ? 'bg-coral-200/80' : 'bg-sand-200/65',
                     )}
                     style={{ width: `${pct}%` }}
                     aria-hidden
@@ -1230,14 +1261,29 @@ function FeaturedPollCard({
                 <span
                   className={cn(
                     'relative z-10 flex items-center justify-between gap-2 font-semibold',
-                    compact ? 'text-[12px]' : 'text-[14px]',
+                    compact ? 'text-[12.5px]' : 'text-[13.5px]',
                   )}
                 >
-                  <span className="flex items-center gap-1.5 min-w-0 flex-1 break-words">
-                    {isMyChoice && <Check className="h-3.5 w-3.5 shrink-0 text-ink" aria-hidden />}
-                    <span className="truncate">{o.name}</span>
+                  <span className="flex items-center gap-2 min-w-0 flex-1">
+                    <span
+                      className={cn(
+                        'grid h-4 w-4 shrink-0 place-items-center rounded-full border',
+                        isMyChoice
+                          ? 'border-ink bg-ink text-white'
+                          : 'border-mist-300 bg-white',
+                      )}
+                      aria-hidden
+                    >
+                      {isMyChoice && <Check className="h-2.5 w-2.5" strokeWidth={3} />}
+                    </span>
+                    <span className="truncate text-ink">{o.name}</span>
                   </span>
-                  {isVoted && <span className="font-bold tabular-nums text-ink shrink-0">{pct}%</span>}
+                  {isVoted && (
+                    <span className="flex items-center gap-1.5 shrink-0 tabular-nums">
+                      <span className="text-[11px] font-medium text-ink-500">({optVotes})</span>
+                      <span className="font-bold text-ink">{pct}%</span>
+                    </span>
+                  )}
                 </span>
               </button>
             );
@@ -1249,19 +1295,17 @@ function FeaturedPollCard({
         <button
           type="button"
           onClick={onOpenPolls}
-          className={cn(
-            'mt-3 flex w-full items-center justify-between rounded-xl bg-white px-3 py-2 shadow-xs hover:bg-mist/60 transition-colors cursor-pointer',
-          )}
+          className="mt-3 flex w-full items-center justify-between rounded-xl bg-mist/60 px-3.5 py-2.5 hover:bg-mist transition-colors cursor-pointer"
         >
           <span className="text-[11.5px] font-bold text-ink">
             Wszystkie ankiety ({totalActiveCount})
           </span>
           <span className="flex items-center gap-1 text-[11px] font-bold text-coral-700">
-            Archiwum i wyniki <ArrowRight className="h-3.5 w-3.5" />
+            Archiwum i wyniki <ArrowRight className="h-3.5 w-3.5" aria-hidden />
           </span>
         </button>
       )}
-    </div>
+    </section>
   );
 }
 
@@ -1269,7 +1313,6 @@ interface HomeScreenProps {
   user: User | null;
   onTab: (t: TabId) => void;
   onProfile: () => void;
-  onPartner: () => void;
   onZditm?: (line?: LineId, stopName?: string) => void;
   onZditmMap?: (line?: LineId) => void;
   polls?: PollItem[];
@@ -1290,7 +1333,6 @@ export function HomeScreen({
   user,
   onTab,
   onProfile,
-  onPartner,
   onZditm,
   onZditmMap,
   polls = initialPolls,
@@ -1304,17 +1346,9 @@ export function HomeScreen({
   onAdClick,
   onAddAd,
   onProviderClick,
-  onNeighborClick,
 }: HomeScreenProps) {
   const [desktopAlertDismissed, setDesktopAlertDismissed] = useState(false);
-  const [postsList, setPostsList] = useState<Post[]>([]);
   const { weather, refreshing, refresh } = useWeather();
-
-  useEffect(() => {
-    void fetchPostsFromSupabase().then((res) => {
-      if (res) setPostsList(res);
-    });
-  }, []);
 
   const activePolls = polls
     .filter((p) => isPollActive(p))
@@ -1339,7 +1373,6 @@ export function HomeScreen({
   const featuredProviders = serviceProviders
     .filter((p) => p.status === 'verified')
     .slice(0, 4);
-  const latestPosts = postsList.slice(0, 3);
   const upcomingRides = ridesList.slice(0, 3);
 
   return (
@@ -1470,37 +1503,6 @@ export function HomeScreen({
           </section>
         )}
 
-        <button
-          onClick={onPartner}
-          className="relative mx-5 block w-[calc(100%-2.5rem)] overflow-hidden rounded-4xl bg-gradient-to-br from-[#162438] via-[#0e243f] to-[#0a1b30] p-5 text-left shadow-card border border-[#4abbc3]/30"
-        >
-          <Img
-            src={partner.hero}
-            alt={partner.name}
-            className="absolute inset-y-0 right-0 h-full w-3/5 opacity-40 object-cover [mask-image:linear-gradient(to_left,black_60%,transparent)]"
-          />
-          <div className="relative z-10 flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-md bg-[#4abbc3] px-2 py-0.5 text-[9.5px] font-extrabold uppercase tracking-wider text-[#0e243f]">
-              Partner Tygodnia
-            </span>
-            <span className="text-[10.5px] font-bold text-[#4abbc3]">grupaadk.pl</span>
-          </div>
-          <div className="relative z-10 mt-2 flex items-center gap-2.5">
-            <div className="h-8 w-8 shrink-0 overflow-hidden rounded-lg bg-white/10 p-1 border border-white/15">
-              <Img src={partner.logo} alt="" className="h-full w-full object-contain" />
-            </div>
-            <p className="font-display text-[21px] font-bold leading-tight text-white">
-              {partner.shortName}
-            </p>
-          </div>
-          <p className="relative z-10 mt-1 max-w-[65%] text-[12px] text-white/80">
-            <strong className="text-[#4abbc3]">{partner.discount}</strong> na okna, drzwi i pergole + darmowy pomiar z kodem <strong className="text-[#4abbc3]">{partner.code}</strong>
-          </p>
-          <span className="relative z-10 mt-3.5 inline-flex items-center gap-1.5 rounded-full bg-[#4abbc3] hover:bg-[#3daab2] px-4 py-2 text-[12px] font-extrabold text-[#0e243f] shadow-sm">
-            Otwórz Strefę Partnera <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-          </span>
-        </button>
-
         <BuyCoffeeButton variant="card" className="mx-5" />
       </div>
 
@@ -1564,11 +1566,11 @@ export function HomeScreen({
           </div>
         </div>
 
-        {/* ROW 2: 3 EQUAL-HEIGHT CARDS IN ONE ROW (1. News Feed List | 2. Poll of the Week | 3. Partner Card) */}
+        {/* ROW 2: 2 EQUAL-HEIGHT CARDS (1. News Feed List | 2. Poll of the Week) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          {/* 1. CO SŁYCHAĆ W MIŃSKU (5 cols): Compact Row List with 56x56 Thumbnails */}
-          <section className="lg:col-span-5 flex flex-col justify-between rounded-2xl bg-white p-4 shadow-xs border border-mist-200">
-            <div>
+          {/* 1. CO SŁYCHAĆ W MIŃSKU (7 cols): Compact Row List with 56x56 Thumbnails */}
+          <section className="lg:col-span-7 flex flex-col justify-between rounded-2xl bg-white p-4 shadow-xs border border-mist-200">
+            <div className="flex flex-1 flex-col">
               <div className="flex items-center justify-between gap-2 border-b border-mist-100 pb-2.5">
                 <div className="flex items-baseline gap-2">
                   <h2 className="font-display text-[15px] font-extrabold tracking-tight text-ink">
@@ -1584,10 +1586,14 @@ export function HomeScreen({
               </div>
 
               {news.length === 0 ? (
-                <div className="py-8 text-center text-ink-400">
-                  <Newspaper className="mx-auto h-7 w-7 text-ink-300" />
-                  <p className="mt-2 text-[13px] font-bold text-ink-700">Brak nowych wiadomości</p>
-                  <p className="mt-0.5 text-[11px] text-ink-400">Najświeższe artykuły z lokalnych portali pojawią się wkrótce.</p>
+                <div className="flex flex-1 flex-col items-center justify-center py-8 text-center text-ink-400">
+                  <div className="grid h-12 w-12 place-items-center rounded-2xl bg-mist/70 text-ink-400">
+                    <Newspaper className="h-5 w-5" />
+                  </div>
+                  <p className="mt-3 font-display text-[14.5px] font-bold text-ink">Brak nowych wiadomości</p>
+                  <p className="mt-1 max-w-[300px] text-[11.5px] leading-relaxed text-ink-500">
+                    Najświeższe artykuły z lokalnych portali pojawią się wkrótce.
+                  </p>
                 </div>
               ) : (
                 <div className="divide-y divide-mist-100">
@@ -1621,23 +1627,10 @@ export function HomeScreen({
                 </div>
               )}
             </div>
-
-            <button
-              type="button"
-              onClick={() => onTab('talks')}
-              className="mt-3 flex w-full items-center justify-between rounded-xl bg-mist/60 px-3 py-2 text-left hover:bg-mist transition-colors cursor-pointer"
-            >
-              <span className="text-[11.5px] font-bold text-ink-700">
-                Widzisz zdarzenie na swojej ulicy?
-              </span>
-              <span className="flex items-center gap-1 text-[11px] font-bold text-coral-700">
-                Napisz w Rozmowach <ArrowRight className="h-3.5 w-3.5" />
-              </span>
-            </button>
           </section>
 
-          {/* 2. ANKIETA TYGODNIA (4 cols): Equal Height Center Card */}
-          <div className="lg:col-span-4 h-full">
+          {/* 2. ANKIETA TYGODNIA (5 cols): Equal Height Right Card */}
+          <div className="lg:col-span-5 h-full">
             <FeaturedPollCard
               pollItem={featuredPoll}
               userVoteId={userVoteForFeatured}
@@ -1646,56 +1639,6 @@ export function HomeScreen({
               totalActiveCount={activePolls.length}
               compact
             />
-          </div>
-
-          {/* 3. PARTNER TYGODNIA (3 cols): Equal Height Right Card */}
-          <div className="lg:col-span-3 flex flex-col justify-between rounded-2xl bg-gradient-to-b from-[#162438] to-[#0e243f] p-4 text-white shadow-xs border border-[#4abbc3]/30">
-            <div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center rounded-full bg-[#4abbc3] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#0e243f]">
-                  Partner Tygodnia
-                </span>
-                <span className="text-[10.5px] font-bold text-[#4abbc3]">
-                  grupaadk.pl
-                </span>
-              </div>
-
-              <div className="mt-3 flex items-center gap-3">
-                <div className="h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-[#4abbc3]/30 bg-white/10 p-1">
-                  <Img src={partner.logo} alt={partner.name} className="h-full w-full object-contain" />
-                </div>
-                <div className="min-w-0">
-                  <h3 className="font-display text-[15px] font-bold text-white leading-tight truncate">
-                    {partner.shortName}
-                  </h3>
-                  <p className="mt-0.5 text-[11px] text-white/70 truncate">
-                    {partner.address}
-                  </p>
-                </div>
-              </div>
-
-              <div className="mt-3 rounded-xl bg-white/[.06] border border-[#4abbc3]/20 p-2.5 flex items-center justify-between gap-2">
-                <div>
-                  <span className="block text-[10px] font-extrabold uppercase tracking-wider text-[#4abbc3]">
-                    Rabat dla mieszkańców
-                  </span>
-                  <span className="font-display text-[18px] font-extrabold text-white leading-none">
-                    {partner.discount} <span className="text-[11px] font-medium text-white/70">z kodem <strong className="text-[#4abbc3]">{partner.code}</strong></span>
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={onPartner}
-              className="mt-3 flex w-full items-center justify-between rounded-xl bg-[#4abbc3] px-3.5 py-2 text-[#0e243f] hover:bg-[#3daab2] transition-colors cursor-pointer font-extrabold shadow-sm"
-            >
-              <span className="text-[11.5px] font-extrabold">Strefa Partnera</span>
-              <span className="flex items-center gap-1 text-[11px] font-extrabold">
-                Odbierz rabat <ArrowRight className="h-3.5 w-3.5" />
-              </span>
-            </button>
           </div>
         </div>
 
@@ -1914,117 +1857,8 @@ export function HomeScreen({
           </section>
         )}
 
-        {/* ROW 4: BOTTOM 2-COLUMN PORTAL ROW (Left 7 cols: Ostatnie wpisy z Rozmów | Right 5 cols: Wspólne przejazdy) */}
-        <div className="grid grid-cols-12 gap-6 items-stretch">
-          {/* LEFT 7 COLS: Ostatnie wpisy ze Strefy Rozmów */}
-          <section className="col-span-12 lg:col-span-7 flex flex-col justify-between rounded-2xl bg-white p-5 shadow-card border border-mist-200">
-            <div>
-              <div className="mb-3.5 flex items-center justify-between border-b border-mist pb-3">
-                <div className="flex items-baseline gap-2.5">
-                  <h2 className="font-display text-[18px] font-extrabold tracking-tight text-ink">
-                    Ostatnie wpisy ze Strefy Rozmów
-                  </h2>
-                  <span className="text-[11.5px] font-medium text-ink-400">
-                    O czym rozmawiają sąsiedzi
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => onTab('talks')}
-                  className="flex items-center gap-1 text-[12px] font-bold text-coral-700 hover:underline"
-                >
-                  <span>Wszystkie dyskusje</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </button>
-              </div>
-
-              {latestPosts.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-mist-300 bg-mist/20 p-6 text-center">
-                  <div className="mx-auto grid h-10 w-10 place-items-center rounded-xl bg-white text-ink-400 shadow-2xs">
-                    <MessageCircle className="h-5 w-5 text-coral-600" />
-                  </div>
-                  <p className="mt-2.5 text-[13px] font-bold text-ink">Strefa dyskusji jest otwarta</p>
-                  <p className="mt-1 text-[11.5px] text-ink-500 max-w-sm mx-auto">
-                    Bądź pierwszym mieszkańcem, który zada pytanie lub podzieli się wieścią ze swojej ulicy.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => onTab('talks')}
-                    className="mt-3.5 inline-flex items-center gap-1.5 rounded-lg bg-ink px-3.5 py-1.5 text-[12px] font-bold text-white hover:bg-ink-700 transition-colors cursor-pointer"
-                  >
-                    <span>Napisz na forum</span>
-                    <ArrowRight className="h-3 w-3" />
-                  </button>
-                </div>
-              ) : (
-                <div className="divide-y divide-mist">
-                  {latestPosts.map((p) => {
-                    const matchedStreet = resolveStreetName(p.authorAs);
-                    return (
-                      <article
-                        key={p.id}
-                        onClick={() => onTab('talks')}
-                        className="flex gap-3.5 py-3 first:pt-0 last:pb-0 cursor-pointer hover:bg-mist/30 rounded-lg px-2 -mx-2 transition-colors"
-                      >
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onNeighborClick?.(p.author, matchedStreet);
-                          }}
-                          className="shrink-0 self-start"
-                        >
-                          <img
-                            src={avatarUrl(getPostAuthorSeed(p, user))}
-                            alt={p.author}
-                            className="h-9 w-9 rounded-full bg-sand-100 object-cover ring-1 ring-mist-300"
-                          />
-                        </button>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center justify-between gap-2">
-                            <p className="text-[13px] font-bold text-ink">
-                              {p.author}{' '}
-                              <span className="font-semibold text-ink-500">
-                                · {formatResidentLabel(p.authorAs)}
-                              </span>
-                            </p>
-                            <span className="text-[11px] font-medium text-ink-400">{p.time}</span>
-                          </div>
-                          <p className="mt-0.5 text-[13px] leading-snug text-ink-700 line-clamp-2">
-                            {p.content}
-                          </p>
-                          <div className="mt-1.5 flex items-center gap-4 text-[11.5px] font-semibold text-ink-400">
-                            <span className="inline-flex items-center gap-1">
-                              <MessageCircle className="h-3.5 w-3.5" /> {p.replies} odpowiedzi
-                            </span>
-                            <span className="inline-flex items-center gap-1">
-                              <Heart className="h-3.5 w-3.5" /> {p.likes} polubień
-                            </span>
-                          </div>
-                        </div>
-                      </article>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-
-            <div className="mt-4 pt-3 border-t border-mist flex items-center justify-between">
-              <span className="text-[12px] text-ink-500">
-                Każdy wpis podpisany jest imieniem i ulicą sąsiada
-              </span>
-              <button
-                type="button"
-                onClick={() => onTab('talks')}
-                className="rounded-lg bg-mist px-3.5 py-1.5 text-[12px] font-bold text-ink hover:bg-mist-300 transition-colors"
-              >
-                Dołącz do rozmowy ➔
-              </button>
-            </div>
-          </section>
-
-          {/* RIGHT 5 COLS: Wspólne przejazdy (Carpooling) */}
-          <section className="col-span-12 lg:col-span-5 flex flex-col justify-between rounded-2xl bg-white p-5 shadow-card border border-mist-200">
+        {/* ROW 4: Wspólne przejazdy (Carpooling) */}
+        <section className="flex flex-col justify-between rounded-2xl bg-white p-5 shadow-card border border-mist-200">
             <div>
               <div className="mb-3.5 flex items-center justify-between border-b border-mist pb-3">
                 <div>
@@ -2098,7 +1932,6 @@ export function HomeScreen({
               )}
             </div>
           </section>
-        </div>
       </div>
 
     </>
