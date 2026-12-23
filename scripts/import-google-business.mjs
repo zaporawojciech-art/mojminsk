@@ -21,7 +21,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-const VALID_CATEGORIES = ['instalacje', 'remonty', 'stolarz', 'ogrod', 'auto'];
+const VALID_CATEGORIES = ['instalacje', 'remonty', 'stolarz', 'ogrod', 'okna', 'auto'];
 
 const CATEGORY_KEYWORDS = {
   instalacje: [
@@ -42,6 +42,10 @@ const CATEGORY_KEYWORDS = {
     'ogrod', 'ogród', 'trawnik', 'kostk', 'brukow', 'nawadn', 'drzew', 'zieleni',
     'taras', 'ogrodzen', 'landscap', 'garden', 'paving', 'tree',
   ],
+  okna: [
+    'okna', 'okno', 'drzwi', 'bram', 'rolet', 'zaluzj', 'żaluzj', 'pergola',
+    'zabudowy taras', 'zabudowa taras', 'witryn', 'stolarka otworow', 'moskitier', 'window',
+  ],
   auto: [
     'auto', 'mechanik', 'samochod', 'wulkanizac', 'opon', 'detailing', 'klimatyzacja sam',
     'diagnostyk', 'pomoc drogow', 'lakierni', 'blachar', 'serwis pojazd', 'warsztat',
@@ -54,6 +58,7 @@ const CATEGORY_DEFAULT_TAGS = {
   remonty: ['Wykończenia pod klucz', 'Łazienki i glazurnik', 'Malowanie i gładzie', 'Zabudowy G-K i poddasza'],
   stolarz: ['Kuchnie na wymiar', 'Szafy wnękowe i garderoby', 'Montaż drzwi i okien', 'Schody drewniane'],
   ogrod: ['Pielęgnacja ogrodów', 'Układanie kostki brukowej', 'Systemy nawadniania', 'Tarasy i ogrodzenia'],
+  okna: ['Okna PCV i aluminium', 'Drzwi zewnętrzne', 'Bramy garażowe', 'Zabudowy tarasów'],
   auto: ['Mechanika pojazdowa', 'Diagnostyka komputerowa', 'Wulkanizacja i opony', 'Serwis klimatyzacji'],
 };
 

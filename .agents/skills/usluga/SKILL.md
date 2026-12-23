@@ -28,7 +28,7 @@ Aktywuj ten skill, gdy użytkownik wklei w czacie `/usluga <link>` lub poprosi o
    - Upewnij się, jakie kolumny ma aktualnie `public.service_reviews`.
 
 3. **Dopasuj kategorię i tagi:**
-   - Dozwolone `category_id`: `instalacje`, `remonty`, `stolarz`, `ogrod`, `auto`.
+   - Dozwolone `category_id`: `instalacje`, `remonty`, `stolarz`, `ogrod`, `okna`, `auto`.
    - Jeśli firma należy do innej branży, wskaż to użytkownikowi i zapytaj, do której kategorii ją przypisać.
    - Opinie z Google zapisuj z `author_street = 'Opinia z Google'`.
 

@@ -8,6 +8,7 @@ import {
   Check,
   ChevronRight,
   Clock,
+  DoorOpen,
   Hammer,
   MapPin,
   MessageCircle,
@@ -43,6 +44,7 @@ export const SERVICE_CATEGORY_ICONS: Record<ServiceCategoryId, LucideIcon> = {
   remonty: Hammer,
   stolarz: Armchair,
   ogrod: Trees,
+  okna: DoorOpen,
   auto: Car,
 };
 
@@ -186,6 +188,7 @@ export function ServicesScreen({
       remonty: 0,
       stolarz: 0,
       ogrod: 0,
+      okna: 0,
       auto: 0,
     };
     for (const p of providers) {

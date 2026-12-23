@@ -4,6 +4,7 @@ export type ServiceCategoryId =
   | 'remonty'
   | 'stolarz'
   | 'ogrod'
+  | 'okna'
   | 'auto';
 
 export type ServiceSortOption = 'rating' | 'reviews' | 'experience' | 'alpha';
@@ -276,6 +277,27 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       text: 'text-emerald-900',
       active: 'bg-emerald-700 text-white',
       border: 'border-emerald-300',
+    },
+  },
+  {
+    id: 'okna',
+    slug: 'okna-i-drzwi',
+    label: 'Okna i Drzwi',
+    shortLabel: 'Okna',
+    description: 'Okna PCV i aluminiowe, drzwi zewnętrzne i wewnętrzne, bramy garażowe, rolety oraz zabudowy tarasów.',
+    suggestedTags: [
+      'Okna PCV i aluminium',
+      'Drzwi zewnętrzne',
+      'Bramy garażowe',
+      'Zabudowy tarasów',
+      'Rolety i żaluzje',
+      'Montaż i serwis okien',
+    ],
+    tone: {
+      bg: 'bg-cyan-100',
+      text: 'text-cyan-900',
+      active: 'bg-cyan-700 text-white',
+      border: 'border-cyan-300',
     },
   },
   {

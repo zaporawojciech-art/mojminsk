@@ -51,6 +51,10 @@ const SAMPLE_PORTFOLIO_BY_CATEGORY: Record<
     imageUrl: 'https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=900&q=80',
     caption: 'Ułożenie kostki brukowej i zagospodarowanie ogrodu',
   },
+  okna: {
+    imageUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80',
+    caption: 'Montaż okien, drzwi i zabudowy tarasu',
+  },
   auto: {
     imageUrl: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=900&q=80',
     caption: 'Diagnostyka i serwis mechaniczny pojazdu',
